@@ -30,7 +30,7 @@ Your Echo still works as usual. You'll still get delivery notifications, and you
 3. **Add your page.** In the **Page 1** URL slot, enter your page's web address. You can type it on a computer instead: go to [xdream2000.com/alexa/my_page](https://xdream2000.com/alexa/my_page/) and enter the 5-digit code shown on your Echo. The **Name** slot is optional.
 4. **Save it.**
 5. **Open the clock.** Say "Alexa, open MyPage" and the clock loads.
-6. **Set a password.** On first open, the clock asks you to create a settings password. Then the settings panel opens: enter your ZIP code, pick your options and tap **Save & apply**.
+6. **Set a password, or skip it.** On first open, the clock offers to protect its settings with a password. Create one, or tap **Skip, no password** (you can add one later). Then the settings panel opens: enter your ZIP code, pick your options and tap **Save & apply**.
 7. **Go full screen.** The Silk browser always shows its address bar when it opens a page. Tap **Full Screen** at the top right to hide it. The bar comes back if you use the Echo for something else and reopen MyPage, so tap it again then.
 
 Set up the clock on the Echo itself. Settings are saved in the browser they're entered in, so settings entered on a laptop won't carry over to the Echo.
@@ -47,7 +47,7 @@ Please host your own copy rather than pointing your Echo at the demo link. It ta
 - **It keeps working.** If the demo's address ever moves or goes away, your copy is unaffected.
 - **It keeps the demo available for everyone.** GitHub limits how much traffic a free site can serve each month. If thousands of Echos all loaded the demo, it could hit that limit for everybody.
 
-To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file.
+To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file. The version you're running is shown at the bottom of the settings panel. Compare it with the [latest release](https://github.com/scottphelps/Echo-Clock-and-Weather/tags) and the [changelog](CHANGELOG.md).
 
 ## Hosting the page
 
@@ -72,7 +72,7 @@ Upload `index.html` and `silent.mp3` to the same folder over FTP or your host's 
 
 **Hosts to avoid**
 
-Some free hosts add a security rule (a Content Security Policy) that stops pages from fetching data from other sites. Neocities free accounts and static.app are two examples. On those hosts, the clock shows **Weather Unavailable** and the location shows **ZIP 10101** instead of your town. If you see that, switch to one of the hosts above.
+Some free hosts add a security rule (a Content Security Policy) that stops pages from fetching data from other sites. Neocities free accounts and static.app are two examples. On those hosts, the clock shows a banner saying **Your web host is blocking the weather data**, and the location shows your ZIP code instead of your town. If you see that, switch to one of the hosts above.
 
 ## Features
 
@@ -83,8 +83,8 @@ This version builds on the Mechanical Whispers template. Everything below is new
 ### Settings panel with password
 All configuration happens on screen. You no longer edit the code.
 
-- **First visit:** the page asks you to create a password (at least 4 characters), then opens the settings form.
-- **Later visits:** the gear button asks for the password before opening the form.
+- **First visit:** the page offers to create a password (at least 4 characters), or you can skip it. Then it opens the settings form.
+- **Later visits:** the gear button asks for the password, if you set one, before opening the form.
 - **ZIP check:** a **Check** button confirms which city a ZIP code matches before you save.
 - **Screen size:** presets for the Echo Show 5, 8/10 and 15/21, a fill-the-screen option, custom sizes, and a **This screen** button that reads the current device's size.
 - **Forgot password:** erases the password and all saved settings. It takes two taps, so it can't happen by accident.
@@ -130,6 +130,9 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 ### Faster, sturdier page
 - **No Tailwind CDN:** the page's styles are prebuilt and included in the file, which removes Tailwind's production warning and saves the Echo work on every load.
 - **Silent MP3 included:** `silent.mp3` ships with the page and is the default, so the keep-alive works with no setup.
+- **Stale weather warning:** if the internet drops, the clock keeps the last forecast on screen and, once it's more than an hour old, shows "Updated 2 hrs ago" under the conditions, so you know not to trust it.
+- **Blocked host warning:** if your web host blocks the weather services, the clock says so on screen instead of failing quietly.
+- **Version number:** the bottom of the settings panel shows which version you're running. See the [changelog](CHANGELOG.md) for what changed in each version.
 - **Fixes:** removed the template's placeholder links, made form fields typeable on the Echo, and made sure panels can never get stuck on screen.
 - **Tested layout:** on the Echo Show 5 screen (960 × 480), everything fits even with an alert, holiday, moon phase and rain all showing.
 
@@ -156,14 +159,14 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 | Night brightness | Medium, low or very low | Low |
 | Night starts | Any time | 10:00 PM |
 | Night ends | Any time | 7:00 AM |
-| New password | At least 4 characters, or empty to keep the current one | Empty |
+| New password | At least 4 characters, or empty to keep the current one (or to stay without one, if you skipped it) | Empty |
 
 ## Privacy
 
 Your settings and password never leave your device.
 
 - **Stored only in your browser.** Your ZIP code, preferences and password are saved in the browser on the device where you set them up. They're never sent to GitHub, to the author of this page, or to anyone else.
-- **Password scrambled.** The password is stored as a salted hash, not as readable text.
+- **Password optional and scrambled.** You can skip the password entirely. If you set one, it's stored as a salted hash, not as readable text.
 - **Everyone gets their own copy.** If many people use the same link, each person's settings and password stay on their own device. No one can see or change anyone else's clock.
 - **No accounts, tracking or analytics.** The page has no sign-up, no cookies for tracking and no analytics.
 - **What the outside services see:** to show weather, the page sends your ZIP code to [Open-Meteo](https://open-meteo.com) to find your location, then sends that location to Open-Meteo for the forecast and to the [National Weather Service](https://www.weather.gov) for alerts. Like any website, these services and the font, icon and holiday-library hosts can see your device's IP address when it connects.

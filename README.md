@@ -146,6 +146,16 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 | Night ends | Any time | 7:00 AM |
 | New password | At least 4 characters, or empty to keep the current one | Empty |
 
+## Privacy
+
+Your settings and password never leave your device.
+
+- **Stored only in your browser.** Your ZIP code, preferences and password are saved in the browser on the device where you set them up. They're never sent to GitHub, to the author of this page, or to anyone else.
+- **Password scrambled.** The password is stored as a salted hash, not as readable text.
+- **Everyone gets their own copy.** If many people use the same link, each person's settings and password stay on their own device. No one can see or change anyone else's clock.
+- **No accounts, tracking or analytics.** The page has no sign-up, no cookies for tracking and no analytics.
+- **What the outside services see:** to show weather, the page sends your ZIP code to [Open-Meteo](https://open-meteo.com) to find your location, then sends that location to Open-Meteo for the forecast and to the [National Weather Service](https://www.weather.gov) for alerts. Like any website, these services and the font, icon and holiday-library hosts can see your device's IP address when it connects.
+
 ## Things to know
 
 - **Settings are saved per device,** in the browser where you enter them.

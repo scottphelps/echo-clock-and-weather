@@ -52,10 +52,16 @@
             nightMode:          "schedule",// "off", "schedule" (set hours) or "sun" (sunset to sunrise)
             nightStart:         "22:00",   // Night mode start (schedule)
             nightEnd:           "07:00",   // Night mode end (schedule)
-            nightBrightness:    "low"      // "medium", "low" or "verylow"
+            nightBrightness:    "low",     // "medium", "low" or "verylow"
+            clockStyle:         "digital", // "digital", "analog", "led" or "words"
+            analogPreset:       "classic", // "classic", "roman", "minimal", "dots", "bold", "vintage"
+            analogDial:         "auto",    // "auto" (light by day, dark at night), "light" or "dark"
+            ledColor:           "red",     // "red", "amber", "green", "blue" or "white"
+            ledGhost:           true,      // Faint unlit segments behind the LED digits
+            ledBlink:           true       // LED colon blinks once a second
         };
 
-        const APP_VERSION = "1.0.0";   // Echo Clock and Weather release
+        const APP_VERSION = "1.1.0";   // Echo Clock and Weather release
 
         const SETTINGS_STORAGE_KEY = "echoShowClock.settings";
         const PASSWORD_STORAGE_KEY = "echoShowClock.password";
@@ -94,6 +100,12 @@
         const CONFIG_NIGHT_START          = /^\d{2}:\d{2}$/.test(ACTIVE_SETTINGS.nightStart) ? ACTIVE_SETTINGS.nightStart : "22:00";
         const CONFIG_NIGHT_END            = /^\d{2}:\d{2}$/.test(ACTIVE_SETTINGS.nightEnd) ? ACTIVE_SETTINGS.nightEnd : "07:00";
         const CONFIG_NIGHT_BRIGHTNESS     = ["medium", "low", "verylow"].includes(ACTIVE_SETTINGS.nightBrightness) ? ACTIVE_SETTINGS.nightBrightness : "low";
+        const CONFIG_CLOCK_STYLE          = ["digital", "analog", "led", "words"].includes(ACTIVE_SETTINGS.clockStyle) ? ACTIVE_SETTINGS.clockStyle : "digital";
+        const CONFIG_ANALOG_PRESET        = ["classic", "roman", "minimal", "dots", "bold", "vintage"].includes(ACTIVE_SETTINGS.analogPreset) ? ACTIVE_SETTINGS.analogPreset : "classic";
+        const CONFIG_ANALOG_DIAL          = ["auto", "light", "dark"].includes(ACTIVE_SETTINGS.analogDial) ? ACTIVE_SETTINGS.analogDial : "auto";
+        const CONFIG_LED_COLOR            = ["red", "amber", "green", "blue", "white"].includes(ACTIVE_SETTINGS.ledColor) ? ACTIVE_SETTINGS.ledColor : "red";
+        const CONFIG_LED_GHOST            = ACTIVE_SETTINGS.ledGhost !== false;
+        const CONFIG_LED_BLINK            = ACTIVE_SETTINGS.ledBlink !== false;
 
         // =========================================================================
     </script>
@@ -258,6 +270,44 @@
         .alert-detail.alert-border-other    { border-left-color: #64748b; }
         .alert-text { white-space: pre-line; }
 
+        /* ---------- Clock styles ---------- */
+        #led-clock.hidden, #analog-clock.hidden, #word-clock.hidden, #digital-time-row.hidden { display: none; }
+
+        /* Analog and word clocks sit beside the date */
+        #clock-main.layout-side { flex-direction: row; gap: 44px; padding: 6px 0; }
+        #clock-main.layout-side #clock-display { height: 100%; }
+        #clock-main.layout-side #clock-info { align-items: flex-start; max-width: 40%; }
+        #clock-main.layout-side #clock-date { margin-top: 0; line-height: 1.25; }
+
+        #analog-clock { height: 100%; aspect-ratio: 1 / 1; }
+        #analog-clock svg { height: 100%; width: 100%; display: block; overflow: visible; }
+        .dial-light { color: #111827; }
+        .dial-light .dial-fill { fill: #f8fafc; }
+        .dial-dark { color: #f1f5f9; }
+        .dial-dark .dial-fill { fill: rgba(12, 16, 28, 0.55); }
+        .dial-dark { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)); }
+        .ah-sec { fill: #ef4444; stroke: #ef4444; }
+        body.night-mode #stage-container .dial-fill { fill: rgba(0, 0, 0, 0.6); }
+        body.night-mode #stage-container .ah-sec { fill: #ff7a45; stroke: #ff7a45; }
+
+        #led-clock { margin-bottom: 22px; }
+        #led-clock svg { height: 165px; width: auto; display: block; overflow: visible; }
+        .led-on { fill: var(--led); }
+        .led-ghost { fill: var(--led); opacity: 0.08; }
+        .led-glow { filter: drop-shadow(0 0 6px var(--led)); }
+        .led-none { fill: none; }
+
+        #word-clock { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .wc-grid { display: grid; grid-template-columns: repeat(12, 1.32em); grid-auto-rows: 1.32em; font-weight: 700; }
+        .wc-grid span { display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.13); transition: color 0.6s, text-shadow 0.6s; }
+        .wc-grid span.wc-on { color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
+        .wc-dots { display: flex; gap: 0.9em; margin-top: 0.5em; }
+        .wc-dots i { width: 0.32em; height: 0.32em; border-radius: 50%; background: rgba(255, 255, 255, 0.13); }
+        .wc-dots i.wc-on { background: #ffffff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); }
+        body.night-mode #stage-container .wc-grid span:not(.wc-on) { color: rgba(255, 122, 69, 0.12) !important; }
+        body.night-mode #stage-container .wc-dots i { background: rgba(255, 122, 69, 0.12); box-shadow: none; }
+        body.night-mode #stage-container .wc-dots i.wc-on { background: #ff7a45; }
+
         /* ---------- Stale weather note and host warning ---------- */
         #weather-stale.hidden,
         #host-warning.hidden { display: none; }
@@ -312,7 +362,7 @@
     <!-- Tailwind CSS v3, prebuilt with the Tailwind CLI from the classes this page uses.
          If you add new Tailwind classes, rebuild this block (see notes at the top of the file). -->
     <style id="tailwind-build">
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-1{margin-top:-.25rem}.-mt-2{margin-top:-.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[105px\]{height:105px}.h-full{height:100%}.min-h-full{min-height:100%}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-3{row-gap:.75rem}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.bg-\[\#08090d\]{--tw-bg-opacity:1;background-color:rgb(8 9 13/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[140px\]{font-size:140px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:-mt-2{margin-top:-.5rem}.sm\:ml-3{margin-left:.75rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:h-10{height:2.5rem}.sm\:h-11{height:2.75rem}.sm\:h-\[140px\]{height:140px}.sm\:w-10{width:2.5rem}.sm\:w-11{width:2.75rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-6{gap:1.5rem}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[185px\]{font-size:185px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-1{margin-top:-.25rem}.-mt-2{margin-top:-.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[105px\]{height:105px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-full{min-height:100%}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-3{row-gap:.75rem}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.bg-\[\#08090d\]{--tw-bg-opacity:1;background-color:rgb(8 9 13/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[140px\]{font-size:140px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:-mt-2{margin-top:-.5rem}.sm\:ml-3{margin-left:.75rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:h-10{height:2.5rem}.sm\:h-11{height:2.75rem}.sm\:h-\[140px\]{height:140px}.sm\:w-10{width:2.5rem}.sm\:w-11{width:2.75rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-6{gap:1.5rem}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[185px\]{font-size:185px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}
     </style>
 </head>
 <body class="w-full h-full flex items-center justify-center select-none relative overflow-hidden bg-[#08090d]" id="app-container">
@@ -382,26 +432,41 @@
         </div>
 
         <!-- Main Clock Container: Dynamically Centered Between Header & Footer -->
-        <main class="w-full flex-1 flex flex-col items-center justify-center z-10 relative my-auto">
-            
-            <!-- Responsive Scaled Clock Display -->
-            <div class="flex items-center justify-center tracking-tight text-white text-glow">
-                <span id="clock-time" class="text-[140px] sm:text-[185px] leading-none font-semibold tracking-tighter">12:00</span>
-                
-                <!-- Stacked Seconds and AM/PM Column -->
-                <div class="flex flex-col justify-between h-[105px] sm:h-[140px] ml-2 sm:ml-3 text-left py-0.5">
-                    <span id="clock-seconds" class="text-xl sm:text-2xl font-mono text-slate-300 font-semibold tracking-wider">00</span>
-                    <span id="clock-ampm" class="text-3xl sm:text-4xl font-extrabold text-sky-300 tracking-wider">AM</span>
+        <main id="clock-main" class="w-full flex-1 min-h-0 flex flex-col items-center justify-center z-10 relative my-auto">
+
+            <!-- The time, in the chosen clock style (only one is shown) -->
+            <div id="clock-display" class="flex items-center justify-center">
+
+                <!-- Digital (default) -->
+                <div id="digital-time-row" class="flex items-center justify-center tracking-tight text-white text-glow">
+                    <span id="clock-time" class="text-[140px] sm:text-[185px] leading-none font-semibold tracking-tighter">12:00</span>
+
+                    <!-- Stacked Seconds and AM/PM Column -->
+                    <div class="flex flex-col justify-between h-[105px] sm:h-[140px] ml-2 sm:ml-3 text-left py-0.5">
+                        <span id="clock-seconds" class="text-xl sm:text-2xl font-mono text-slate-300 font-semibold tracking-wider">00</span>
+                        <span id="clock-ampm" class="text-3xl sm:text-4xl font-extrabold text-sky-300 tracking-wider">AM</span>
+                    </div>
                 </div>
+
+                <!-- LED (seven-segment) -->
+                <div id="led-clock" class="hidden"></div>
+
+                <!-- Analog -->
+                <div id="analog-clock" class="hidden"></div>
+
+                <!-- Word clock -->
+                <div id="word-clock" class="hidden"></div>
             </div>
 
-            <!-- Date Display -->
-            <div id="clock-date" class="text-xl sm:text-3xl font-normal tracking-wide text-slate-200 -mt-1 sm:-mt-2 text-glow">
-                Loading Date...
-            </div>
+            <!-- Date and holiday (beside the clock for analog and word styles) -->
+            <div id="clock-info" class="flex flex-col items-center">
+                <div id="clock-date" class="text-xl sm:text-3xl font-normal tracking-wide text-slate-200 -mt-1 sm:-mt-2 text-glow">
+                    Loading Date...
+                </div>
 
-            <!-- Holiday: today's holiday, or a countdown to the next one -->
-            <div id="holiday-line" class="hidden mt-1 sm:mt-1.5 flex items-center gap-2 text-glow"></div>
+                <!-- Holiday: today's holiday, or a countdown to the next one -->
+                <div id="holiday-line" class="hidden mt-1 sm:mt-1.5 flex items-center gap-2 text-glow"></div>
+            </div>
         </main>
 
         <!-- Footer Weather Bar Section -->
@@ -587,6 +652,59 @@
                             <select id="set-time-format" class="set-input">
                                 <option value="12">12-hour (AM/PM)</option>
                                 <option value="24">24-hour</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="set-label" for="set-clock-style">Clock style</label>
+                            <select id="set-clock-style" class="set-input" onchange="syncClockFields()">
+                                <option value="digital">Digital</option>
+                                <option value="analog">Analog (clock face)</option>
+                                <option value="led">LED</option>
+                                <option value="words">Word clock</option>
+                            </select>
+                        </div>
+                        <div data-clock-field="analog">
+                            <label class="set-label" for="set-analog-preset">Clock face</label>
+                            <select id="set-analog-preset" class="set-input">
+                                <option value="classic">Classic: numbers and minute track</option>
+                                <option value="roman">Roman numerals</option>
+                                <option value="minimal">Minimal: hour bars</option>
+                                <option value="dots">Dots</option>
+                                <option value="bold">Bold</option>
+                                <option value="vintage">Vintage</option>
+                            </select>
+                        </div>
+                        <div data-clock-field="analog">
+                            <label class="set-label" for="set-analog-dial">Face color</label>
+                            <select id="set-analog-dial" class="set-input">
+                                <option value="auto">Automatic: light by day, dark at night</option>
+                                <option value="light">Always light</option>
+                                <option value="dark">Always dark</option>
+                            </select>
+                        </div>
+                        <div data-clock-field="led">
+                            <label class="set-label" for="set-led-color">LED color</label>
+                            <select id="set-led-color" class="set-input">
+                                <option value="red">Red</option>
+                                <option value="amber">Amber</option>
+                                <option value="green">Green</option>
+                                <option value="blue">Blue</option>
+                                <option value="white">White</option>
+                            </select>
+                        </div>
+                        <div data-clock-field="led">
+                            <label class="set-label" for="set-led-ghost">Unlit segments</label>
+                            <select id="set-led-ghost" class="set-input">
+                                <option value="on">Show faintly, like a real LED display</option>
+                                <option value="off">Hide</option>
+                            </select>
+                        </div>
+                        <div data-clock-field="led">
+                            <label class="set-label" for="set-led-blink">Colon</label>
+                            <select id="set-led-blink" class="set-input">
+                                <option value="on">Blink every second</option>
+                                <option value="off">Always on</option>
                             </select>
                         </div>
 
@@ -877,6 +995,7 @@
             const dateOptions = { weekday: 'long', month: 'long', day: 'numeric', timeZone: resolvedTimeZone };
             document.getElementById('clock-date').textContent = now.toLocaleDateString('en-US', dateOptions);
 
+            if (typeof renderClockStyle === 'function') renderClockStyle();
             if (typeof updateHolidayLine === 'function') updateHolidayLine();
             if (typeof updateNightMode === 'function') updateNightMode();
             if (now.getSeconds() === 0) updateStaleNote();
@@ -1769,6 +1888,277 @@
         }
 
         // =====================================================================
+        //  CLOCK STYLES: analog, LED and word clock (digital is the default)
+        // =====================================================================
+
+        // Current hour (0-23), minute and second in the clock's time zone
+        function clockTimeParts() {
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: resolvedTimeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+            }).formatToParts(new Date());
+            const get = type => Number(parts.find(p => p.type === type).value);
+            const h = get('hour');
+            return { h: h === 24 ? 0 : h, m: get('minute'), s: get('second') };
+        }
+
+        function initClockStyle() {
+            if (CONFIG_CLOCK_STYLE === 'digital') return;
+            const main = document.getElementById('clock-main');
+            document.getElementById('digital-time-row').classList.add('hidden');
+
+            if (CONFIG_CLOCK_STYLE === 'led') {
+                buildLedClock();
+                document.getElementById('led-clock').classList.remove('hidden');
+            } else if (CONFIG_CLOCK_STYLE === 'analog') {
+                main.classList.add('layout-side');
+                buildAnalogClock();
+                document.getElementById('analog-clock').classList.remove('hidden');
+            } else if (CONFIG_CLOCK_STYLE === 'words') {
+                main.classList.add('layout-side');
+                buildWordClock();
+                document.getElementById('word-clock').classList.remove('hidden');
+            }
+            renderClockStyle();
+        }
+
+        function renderClockStyle() {
+            if (CONFIG_CLOCK_STYLE === 'digital') return;
+            const t = clockTimeParts();
+            if (CONFIG_CLOCK_STYLE === 'analog') renderAnalogClock(t);
+            else if (CONFIG_CLOCK_STYLE === 'led') renderLedClock(t);
+            else if (CONFIG_CLOCK_STYLE === 'words') renderWordClock(t);
+        }
+
+        // ---------- Analog ----------
+
+        const ANALOG_PRESETS = {
+            classic: { rim: 3,   numerals: 'arabic', font: 'Inter, Arial, sans-serif', size: 15, numR: 70, weight: 600, minuteTicks: true, hands: 'plain' },
+            roman:   { rim: 1.6, rings: [90, 60], numerals: 'roman', font: 'Georgia, "Times New Roman", serif', size: 14, numR: 75, weight: 400, minuteTrack: true, hands: 'tapered' },
+            minimal: { rim: 0,   markers: 'bar', hands: 'thin' },
+            dots:    { rim: 0,   markers: 'dot', hands: 'needle' },
+            bold:    { rim: 7,   markers: 'thick', hands: 'thick' },
+            vintage: { rim: 2.2, rings: [91.5], numerals: 'arabic', font: 'Georgia, "Times New Roman", serif', size: 18, numR: 71, weight: 700, minuteTicks: true, hands: 'lozenge' }
+        };
+
+        const ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+
+        function polar(r, deg) {
+            const a = deg * Math.PI / 180;
+            return [(r * Math.sin(a)).toFixed(2), (-r * Math.cos(a)).toFixed(2)];
+        }
+
+        function analogHands(style) {
+            const line = (len, tail, w) => `<line x1="0" y1="${tail}" x2="0" y2="${-len}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>`;
+            const poly = pts => `<polygon points="${pts}" fill="currentColor"/>`;
+            switch (style) {
+                case 'thin':    return [line(48, 10, 3), line(76, 12, 2)];
+                case 'tapered': return [poly('-4.5,10 0,-50 4.5,10'), poly('-3.2,12 0,-74 3.2,12')];
+                case 'needle':  return [poly('-3.5,6 0,-48 3.5,6'), poly('-2.5,8 0,-80 2.5,8')];
+                case 'thick':   return [line(44, 10, 9), line(70, 12, 6.5)];
+                case 'lozenge': return [poly('0,12 -6,-18 0,-48 6,-18'), poly('0,14 -4.5,-28 0,-74 4.5,-28')];
+                default:        return [line(46, 12, 5.5), line(70, 14, 3.5)];
+            }
+        }
+
+        function buildAnalogClock() {
+            const p = ANALOG_PRESETS[CONFIG_ANALOG_PRESET];
+            let svg = '<svg viewBox="-100 -100 200 200" role="img" aria-label="Analog clock">';
+            svg += '<circle class="dial-fill" r="97"/>';
+            if (p.rim) svg += `<circle r="${97 - p.rim / 2}" fill="none" stroke="currentColor" stroke-width="${p.rim}"/>`;
+            (p.rings || []).forEach(r => { svg += `<circle r="${r}" fill="none" stroke="currentColor" stroke-width="0.8"/>`; });
+
+            if (p.minuteTicks) {
+                const outer = p.rim >= 3 ? 91 : 89;
+                for (let i = 0; i < 60; i++) {
+                    const hour = i % 5 === 0;
+                    const [x1, y1] = polar(outer, i * 6);
+                    const [x2, y2] = polar(outer - (hour ? 9 : 4), i * 6);
+                    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${hour ? 2.4 : 1}"/>`;
+                }
+            }
+            if (p.minuteTrack) {
+                for (let i = 0; i < 60; i++) {
+                    const [x1, y1] = polar(90, i * 6);
+                    const [x2, y2] = polar(i % 5 === 0 ? 96 : 94, i * 6);
+                    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${i % 5 === 0 ? 1.6 : 0.8}"/>`;
+                }
+            }
+            for (let i = 0; i < 12; i++) {
+                const deg = i * 30, quarter = i % 3 === 0;
+                if (p.markers === 'bar') {
+                    const [x1, y1] = polar(quarter ? 70 : 74, deg), [x2, y2] = polar(90, deg);
+                    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${quarter ? 6 : 4.5}" stroke-linecap="round"/>`;
+                } else if (p.markers === 'dot') {
+                    const [x, y] = polar(84, deg);
+                    svg += `<circle cx="${x}" cy="${y}" r="${quarter ? 6.5 : 4.5}" fill="currentColor"/>`;
+                } else if (p.markers === 'thick') {
+                    const [x1, y1] = polar(quarter ? 58 : 64, deg), [x2, y2] = polar(82, deg);
+                    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${quarter ? 9 : 7}" stroke-linecap="round"/>`;
+                }
+                if (p.numerals) {
+                    const label = p.numerals === 'roman' ? ROMAN[i] : String(i === 0 ? 12 : i);
+                    const [x, y] = polar(p.numR, deg);
+                    svg += `<text x="${x}" y="${y}" fill="currentColor" font-family='${p.font}' font-size="${p.size}" font-weight="${p.weight}" text-anchor="middle" dominant-baseline="central">${label}</text>`;
+                }
+            }
+
+            const [hourHand, minuteHand] = analogHands(p.hands);
+            svg += `<g id="ah-hour">${hourHand}</g><g id="ah-minute">${minuteHand}</g>`;
+            svg += '<circle r="4.5" fill="currentColor"/>';
+            svg += '<g id="ah-second" class="ah-sec"><line x1="0" y1="20" x2="0" y2="-82" stroke-width="1.3"/><circle r="3.2"/></g>';
+            svg += '</svg>';
+            document.getElementById('analog-clock').innerHTML = svg;
+        }
+
+        function analogDialIsLight() {
+            if (CONFIG_ANALOG_DIAL === 'light') return true;
+            if (CONFIG_ANALOG_DIAL === 'dark') return false;
+            if (document.body.classList.contains('night-mode')) return false;
+            return lastIsDay !== 0;   // light while the sun is up
+        }
+
+        function renderAnalogClock({ h, m, s }) {
+            const svg = document.querySelector('#analog-clock svg');
+            if (!svg) return;
+            const light = analogDialIsLight();
+            svg.classList.toggle('dial-light', light);
+            svg.classList.toggle('dial-dark', !light);
+            document.getElementById('ah-hour').setAttribute('transform', `rotate(${(h % 12) * 30 + m * 0.5})`);
+            document.getElementById('ah-minute').setAttribute('transform', `rotate(${m * 6 + s * 0.1})`);
+            document.getElementById('ah-second').setAttribute('transform', `rotate(${s * 6})`);
+        }
+
+        // ---------- LED (seven-segment) ----------
+
+        const LED_COLORS = { red: '#ff3b30', amber: '#ffb000', green: '#39ff6a', blue: '#3aa0ff', white: '#f5f7fa' };
+        const ledH = (x1, x2, y) => `${x1},${y} ${x1 + 6},${y - 6} ${x2 - 6},${y - 6} ${x2},${y} ${x2 - 6},${y + 6} ${x1 + 6},${y + 6}`;
+        const ledV = (x, y1, y2) => `${x},${y1} ${x + 6},${y1 + 6} ${x + 6},${y2 - 6} ${x},${y2} ${x - 6},${y2 - 6} ${x - 6},${y1 + 6}`;
+        const LED_SEGMENTS = {
+            a: ledH(10, 54, 6), g: ledH(10, 54, 56), d: ledH(10, 54, 106),
+            f: ledV(6, 10, 52), b: ledV(58, 10, 52), e: ledV(6, 60, 102), c: ledV(58, 60, 102)
+        };
+        const LED_DIGITS = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd',
+                             '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', ' ': '' };
+        const LED_X = [0, 76, 192, 268];
+        let ledShown = [];
+
+        function buildLedClock() {
+            const twelve = CONFIG_TIME_FORMAT === 12;
+            const width = twelve ? 420 : 350;
+            let svg = `<svg viewBox="-14 -4 ${width} 120" class="led-glow" style="--led: ${LED_COLORS[CONFIG_LED_COLOR]}" role="img" aria-label="LED clock"><g transform="skewX(-6) translate(12,0)">`;
+            LED_X.forEach((x, i) => {
+                svg += `<g transform="translate(${x},0)">`;
+                for (const seg of 'abcdefg') svg += `<polygon id="led-${i}-${seg}" points="${LED_SEGMENTS[seg]}"/>`;
+                svg += '</g>';
+            });
+            svg += '<circle id="led-colon-1" cx="166" cy="36" r="7"/><circle id="led-colon-2" cx="166" cy="78" r="7"/>';
+            if (twelve) {
+                svg += `<text id="led-am" x="356" y="40" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">AM</text>`;
+                svg += `<text id="led-pm" x="356" y="98" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">PM</text>`;
+            }
+            svg += '</g></svg>';
+            document.getElementById('led-clock').innerHTML = svg;
+            ledShown = [];
+        }
+
+        function ledClass(on) {
+            return on ? 'led-on' : (CONFIG_LED_GHOST ? 'led-ghost' : 'led-none');
+        }
+
+        function renderLedClock({ h, m, s }) {
+            if (!document.getElementById('led-0-a')) return;
+            let hourText;
+            if (CONFIG_TIME_FORMAT === 12) {
+                const h12 = h % 12 || 12;
+                hourText = (h12 < 10 ? ' ' : '') + h12;
+            } else {
+                hourText = String(h).padStart(2, '0');
+            }
+            const chars = (hourText + String(m).padStart(2, '0')).split('');
+            chars.forEach((ch, i) => {
+                if (ledShown[i] === ch) return;
+                ledShown[i] = ch;
+                const lit = LED_DIGITS[ch];
+                for (const seg of 'abcdefg') {
+                    document.getElementById(`led-${i}-${seg}`).setAttribute('class', ledClass(lit.includes(seg)));
+                }
+            });
+            const colonOn = !CONFIG_LED_BLINK || s % 2 === 0;
+            document.getElementById('led-colon-1').setAttribute('class', ledClass(colonOn));
+            document.getElementById('led-colon-2').setAttribute('class', ledClass(colonOn));
+            const am = document.getElementById('led-am');
+            if (am) {
+                am.setAttribute('class', ledClass(h < 12));
+                document.getElementById('led-pm').setAttribute('class', ledClass(h >= 12));
+            }
+        }
+
+        // ---------- Word clock ----------
+
+        const WC_ROWS = ['ITRISMAHALFZ', 'QUARTERPFIVE', 'TWENTYKTENOM', 'MINUTESLPAST', 'TOUONEDTHREE',
+                         'TWOFOURSEVEN', 'EIGHTNINESIX', 'FIVETWELVEWB', 'ELEVENCTENAJ', 'GOCLOCKSAMPM'];
+        const WC_WORDS = {
+            IT: [0, 0, 2], IS: [0, 3, 2], A: [0, 6, 1], HALF: [0, 7, 4], QUARTER: [1, 0, 7], FIVE_M: [1, 8, 4],
+            TWENTY: [2, 0, 6], TEN_M: [2, 7, 3], MINUTES: [3, 0, 7], PAST: [3, 8, 4], TO: [4, 0, 2],
+            ONE: [4, 3, 3], THREE: [4, 7, 5], TWO: [5, 0, 3], FOUR: [5, 3, 4], SEVEN: [5, 7, 5],
+            EIGHT: [6, 0, 5], NINE: [6, 5, 4], SIX: [6, 9, 3], FIVE_H: [7, 0, 4], TWELVE: [7, 4, 6],
+            ELEVEN: [8, 0, 6], TEN_H: [8, 7, 3], OCLOCK: [9, 1, 6], AM: [9, 8, 2], PM: [9, 10, 2]
+        };
+        const WC_HOURS = ['TWELVE', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE_H', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN_H', 'ELEVEN'];
+        const WC_PHRASES = [
+            ['OCLOCK'], ['FIVE_M', 'MINUTES', 'PAST'], ['TEN_M', 'MINUTES', 'PAST'], ['A', 'QUARTER', 'PAST'],
+            ['TWENTY', 'MINUTES', 'PAST'], ['TWENTY', 'FIVE_M', 'MINUTES', 'PAST'], ['HALF', 'PAST'],
+            ['TWENTY', 'FIVE_M', 'MINUTES', 'TO'], ['TWENTY', 'MINUTES', 'TO'], ['A', 'QUARTER', 'TO'],
+            ['TEN_M', 'MINUTES', 'TO'], ['FIVE_M', 'MINUTES', 'TO']
+        ];
+        let wcShownKey = '';
+
+        function buildWordClock() {
+            const el = document.getElementById('word-clock');
+            let html = '<div class="wc-grid" aria-hidden="true">';
+            WC_ROWS.forEach((row, r) => {
+                row.split('').forEach((ch, c) => { html += `<span id="wc-${r}-${c}">${ch}</span>`; });
+            });
+            html += '</div><div class="wc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
+            html += '<span id="wc-sr" class="sr-only"></span>';
+            el.innerHTML = html;
+            wcShownKey = '';
+
+            // Size the letters to the space available
+            const fit = () => {
+                const byHeight = el.clientHeight / 14.6;
+                const byWidth = (window.innerWidth * 0.5) / 15.84;
+                el.style.fontSize = `${Math.max(12, Math.floor(Math.min(byHeight, byWidth)))}px`;
+            };
+            fit();
+            if (window.ResizeObserver) new ResizeObserver(fit).observe(document.getElementById('clock-main'));
+            else window.addEventListener('resize', fit);
+        }
+
+        function renderWordClock({ h, m }) {
+            const block = Math.floor(m / 5);
+            const hourRef = block >= 7 ? h + 1 : h;
+            const hourWord = WC_HOURS[hourRef % 12];
+            // "It is nine o'clock" puts the hour first; "ten past nine" puts it last
+            const words = block === 0
+                ? ['IT', 'IS', hourWord, 'OCLOCK']
+                : ['IT', 'IS', ...WC_PHRASES[block], hourWord];
+            if (CONFIG_TIME_FORMAT === 12) words.push(h < 12 ? 'AM' : 'PM');
+            const extra = m % 5;
+            const key = words.join(' ') + '|' + extra;
+            if (key === wcShownKey) return;
+            wcShownKey = key;
+
+            document.querySelectorAll('#word-clock .wc-on').forEach(el => el.classList.remove('wc-on'));
+            words.forEach(w => {
+                const [r, start, len] = WC_WORDS[w];
+                for (let c = start; c < start + len; c++) document.getElementById(`wc-${r}-${c}`).classList.add('wc-on');
+            });
+            document.querySelectorAll('#word-clock .wc-dots i').forEach((dot, i) => dot.classList.toggle('wc-on', i < extra));
+            document.getElementById('wc-sr').textContent = words.join(' ').replace(/_[MH]/g, '').replace('OCLOCK', "o'clock").toLowerCase();
+        }
+
+        // =====================================================================
         //  SETTINGS PANEL
         // =====================================================================
 
@@ -1927,6 +2317,13 @@
             }
             stateSelect.value = US_STATES[CONFIG_HOLIDAY_STATE] ? CONFIG_HOLIDAY_STATE : 'auto';
             document.getElementById('set-holiday-next').value = CONFIG_HOLIDAY_SHOW_NEXT ? 'on' : 'off';
+            document.getElementById('set-clock-style').value = CONFIG_CLOCK_STYLE;
+            document.getElementById('set-analog-preset').value = CONFIG_ANALOG_PRESET;
+            document.getElementById('set-analog-dial').value = CONFIG_ANALOG_DIAL;
+            document.getElementById('set-led-color').value = CONFIG_LED_COLOR;
+            document.getElementById('set-led-ghost').value = CONFIG_LED_GHOST ? 'on' : 'off';
+            document.getElementById('set-led-blink').value = CONFIG_LED_BLINK ? 'on' : 'off';
+            syncClockFields();
             document.getElementById('set-weather-fx').value = CONFIG_WEATHER_FX ? 'on' : 'off';
             document.getElementById('set-moon').value = CONFIG_MOON_ENABLED ? 'on' : 'off';
             document.getElementById('set-night-mode').value = CONFIG_NIGHT_MODE;
@@ -1944,6 +2341,13 @@
             const resolved = document.getElementById('location-name').textContent;
             document.getElementById('zip-lookup-result').textContent = `Currently showing: ${resolved}`;
             syncScreenPreset();
+        }
+
+        function syncClockFields() {
+            const style = document.getElementById('set-clock-style').value;
+            document.querySelectorAll('[data-clock-field]').forEach(el => {
+                el.classList.toggle('hidden', el.dataset.clockField !== style);
+            });
         }
 
         function syncNightFields() {
@@ -2032,6 +2436,12 @@
                 holidayState: document.getElementById('set-holiday-state').value,
                 holidayShowNext: document.getElementById('set-holiday-next').value === 'on',
                 weatherFx: document.getElementById('set-weather-fx').value === 'on',
+                clockStyle: document.getElementById('set-clock-style').value,
+                analogPreset: document.getElementById('set-analog-preset').value,
+                analogDial: document.getElementById('set-analog-dial').value,
+                ledColor: document.getElementById('set-led-color').value,
+                ledGhost: document.getElementById('set-led-ghost').value === 'on',
+                ledBlink: document.getElementById('set-led-blink').value === 'on',
                 moonEnabled: document.getElementById('set-moon').value === 'on',
                 nightMode: document.getElementById('set-night-mode').value,
                 nightBrightness: document.getElementById('set-night-brightness').value,
@@ -2059,6 +2469,7 @@
 
         window.onload = async function() {
             applyTemplateConfig();
+            initClockStyle();
             updateClock();
             setInterval(updateClock, 1000);
 

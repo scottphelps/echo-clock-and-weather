@@ -80,6 +80,20 @@ Some free hosts add a security rule (a Content Security Policy) that stops pages
 
 This version builds on the Mechanical Whispers template. Everything below is new, and each feature can be turned off in settings.
 
+### Clock styles
+Choose how the time is shown under **Clock style** in settings. Everything else on the screen (weather, alerts, holidays, night mode) works the same with every style.
+
+- **Digital:** the large numbers shown in the screenshots above (the default).
+- **Analog:** a round clock face with a ticking second hand, beside the date. Pick from six faces, and a light face, a dark face, or **Automatic** (light while the sun is up, dark at night).
+- **LED:** a glowing seven-segment display like a classic bedside clock. Choose red, amber, green, blue or white, show the unlit segments faintly or hide them, and make the colon blink or stay on.
+- **Word clock:** a grid of letters where the time lights up in words, such as "IT IS TWENTY MINUTES TO TWO". It moves in five-minute steps, and the dots below the grid light up one per extra minute.
+
+![The six analog clock faces](docs/analog-faces.png)
+
+| Analog | LED | Word clock |
+| --- | --- | --- |
+| ![Analog clock with the Roman face](docs/style-analog.png) | ![Red LED clock](docs/style-led.png) | ![Word clock](docs/style-words.png) |
+
 ### Settings panel with password
 All configuration happens on screen. You no longer edit the code.
 
@@ -144,6 +158,12 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 | Header text | Any text, or empty for "CITY, ST (ZIP)" | Empty |
 | Temperature | °F with mph, or °C with km/h | °F |
 | Clock | 12-hour or 24-hour | 12-hour |
+| Clock style | Digital, analog (clock face), LED or word clock | Digital |
+| Clock face (analog) | Classic, Roman numerals, Minimal, Dots, Bold or Vintage | Classic |
+| Face color (analog) | Automatic (light by day, dark at night), always light or always dark | Automatic |
+| LED color (LED) | Red, amber, green, blue or white | Red |
+| Unlit segments (LED) | Show faintly or hide | Show faintly |
+| Colon (LED) | Blink every second or always on | Blink |
 | Screen size | Echo Show 5, Echo Show 8/10, Echo Show 15/21, fill the screen, custom | Echo Show 5 (960 × 480) |
 | Day background image | Image link, or empty for a dark background | Empty |
 | Night background image | Image link, or empty to reuse the day image | Empty |

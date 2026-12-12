@@ -2,6 +2,15 @@
 
 The version you're running is shown at the bottom of the clock's settings panel.
 
+## v1.1.0 (December 11, 2026)
+
+**New**
+- Clock styles: choose Digital, Analog, LED or Word clock under **Clock style** in settings.
+- Analog clock with six faces (Classic, Roman, Minimal, Dots, Bold, Vintage), a ticking second hand, and a light, dark or automatic face.
+- LED clock with a seven-segment display in five colors, optional faint unlit segments and a blinking colon.
+- Word clock that spells out the time in a letter grid, in five-minute steps, with minute dots.
+- Settings show the extra options only for the style you pick.
+
 ## v1.0.0 (December 11, 2026)
 
 First release of Echo Clock and Weather, built on the Mechanical Whispers Echo Show clock template (v0.6.1).

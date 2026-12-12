@@ -134,6 +134,7 @@ A line under the date shows today's holiday, or a countdown to the next one, suc
 
 - **Which holidays:** major public holidays only, or observances too (Christmas Eve, Valentine's Day, Halloween and others).
 - **State holidays:** taken from your ZIP code's state, or a state you pick, on top of federal holidays.
+- **Indigenous Peoples' Day:** the second Monday in October is shown as Indigenous Peoples' Day.
 - **Calculated on the device** by the open-source [date-holidays](https://github.com/commenthol/date-holidays) library, with no online service or key.
 
 ### Animated weather

@@ -64,7 +64,7 @@
             worldClocks:        []         // Up to 3 time zones, e.g. ["Europe/Berlin", "Asia/Tokyo"]
         };
 
-        const APP_VERSION = "1.2.0";   // Echo Clock and Weather release
+        const APP_VERSION = "1.2.1";   // Echo Clock and Weather release
 
         const SETTINGS_STORAGE_KEY = "echoShowClock.settings";
         const PASSWORD_STORAGE_KEY = "echoShowClock.password";
@@ -1569,6 +1569,18 @@
             });
         }
 
+        // Holiday names shown differently from the library's
+        const HOLIDAY_RENAMES = {
+            'Columbus Day': "Indigenous Peoples' Day"
+        };
+
+        function renameHoliday(name) {
+            for (const [from, to] of Object.entries(HOLIDAY_RENAMES)) {
+                if (name.startsWith(from)) return to + name.slice(from.length);   // keeps "(substitute day)" etc.
+            }
+            return name;
+        }
+
         function holidayStateCode() {
             if (US_STATES[CONFIG_HOLIDAY_STATE]) return CONFIG_HOLIDAY_STATE;
             const name = (resolvedStateName || '').toLowerCase();
@@ -1621,7 +1633,7 @@
             const seen = new Set();
             const list = [...holidayEngine.getHolidays(year), ...holidayEngine.getHolidays(year + 1)]
                 .filter(h => allowedTypes.includes(h.type))
-                .map(h => ({ key: h.date.slice(0, 10), name: h.name }))
+                .map(h => ({ key: h.date.slice(0, 10), name: renameHoliday(h.name) }))
                 .filter(h => {
                     const id = `${h.key}|${h.name}`;
                     if (seen.has(id)) return false;

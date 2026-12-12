@@ -2,6 +2,11 @@
 
 The version you're running is shown at the bottom of the clock's settings panel.
 
+## v1.2.1 (December 12, 2026)
+
+**Changed**
+- Columbus Day is shown as Indigenous Peoples' Day.
+
 ## v1.2.0 (December 11, 2026)
 
 **New**

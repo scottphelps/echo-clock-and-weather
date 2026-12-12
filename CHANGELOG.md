@@ -2,6 +2,16 @@
 
 The version you're running is shown at the bottom of the clock's settings panel.
 
+## v1.3.0 (December 12, 2026)
+
+**New**
+- Faith and cultural holidays: eleven groups to turn on in settings (Christian, Orthodox Christian, Jewish, Muslim, Hindu, Buddhist, Sikh, Jain, Bahá'í, Pagan and Wiccan, Cultural), each with its main holidays.
+- Holidays that begin at sundown say "begins at sundown" the evening before. Muslim holidays are marked "(expected)".
+- `tools/generate-faith-dates.js` calculates Hindu, Sikh, Jain, Bahá'í and Nowruz dates astronomically. Dates are included for 2026–2045.
+
+**Fixed**
+- Purim falls on the correct day in Hebrew leap years (for example March 23, 2027).
+
 ## v1.2.1 (December 12, 2026)
 
 **Changed**

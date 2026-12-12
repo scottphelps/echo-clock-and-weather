@@ -135,6 +135,28 @@ A line under the date shows today's holiday, or a countdown to the next one, suc
 - **Which holidays:** major public holidays only, or observances too (Christmas Eve, Valentine's Day, Halloween and others).
 - **State holidays:** taken from your ZIP code's state, or a state you pick, on top of federal holidays.
 - **Indigenous Peoples' Day:** the second Monday in October is shown as Indigenous Peoples' Day.
+- **Faith and cultural holidays:** turn on any of eleven groups under **Faith and cultural holidays** in settings. All are off by default, and each adds only its main holidays:
+
+| Group | Holidays |
+| --- | --- |
+| Christian | Epiphany, Ash Wednesday, Palm Sunday, Good Friday, Easter Sunday, Pentecost, All Saints' Day, Christmas Eve |
+| Orthodox Christian | Orthodox Christmas, Theophany, Orthodox Good Friday, Orthodox Easter |
+| Jewish | Purim, Passover, Shavuot, Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Hanukkah |
+| Muslim | Islamic New Year, Ashura, Mawlid, Ramadan begins, Laylat al-Qadr, Eid al-Fitr, Eid al-Adha |
+| Hindu | Maha Shivaratri, Holi, Janmashtami, Ganesh Chaturthi, Navaratri begins, Dussehra, Diwali |
+| Buddhist | Vesak, Buddha's Birthday (East Asian), Bodhi Day |
+| Sikh | Vaisakhi, Bandi Chhor Divas, Guru Nanak Gurpurab |
+| Jain | Mahavir Jayanti, Paryushana begins, Samvatsari, Diwali |
+| Bahá'í | Naw-Rúz, Riḍván begins, Birth of the Báb, Birth of Bahá'u'lláh |
+| Pagan and Wiccan | Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon, Samhain, Yule |
+| Cultural | Lunar New Year, Nowruz, Mid-Autumn Festival, Kwanzaa begins |
+
+**About the dates.** Jewish, Muslim and Bahá'í holidays begin at sundown, so the evening before, the clock says "Passover begins at sundown". Muslim holidays are calculated in advance, but many communities confirm them by sighting the new moon, so the clock marks them "(expected)" and the actual day can shift by one.
+
+Hindu, Sikh, Jain and Bahá'í dates and Nowruz can't be worked out by simple rules, so they're calculated astronomically by [`tools/generate-faith-dates.js`](tools/generate-faith-dates.js) and stored in the page for 2026 through 2045:
+- **Hindu, Sikh and Jain dates** follow the Indian calendar, reckoned for India. Temples elsewhere sometimes observe a festival a day earlier or later. The calculation matches the published dates of Diwali for every year from 2019 to 2029.
+- **Bahá'í dates** match the Bahá'í World Centre's published dates.
+- **Vesak** follows Singapore's official calendar. Buddhist communities celebrate it on different dates.
 - **Calculated on the device** by the open-source [date-holidays](https://github.com/commenthol/date-holidays) library, with no online service or key.
 
 ### Animated weather
@@ -193,6 +215,7 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 | Holidays | Major only, include observances, or off | Major only |
 | Holiday state | Automatic (from ZIP code) or any state | Automatic |
 | When today isn't a holiday | Countdown to the next one, or nothing | Countdown |
+| Faith and cultural holidays | Any of 11 groups (see Holidays) | None |
 | Animated weather | On or off | On |
 | Moon phase | On or off | On |
 | Night mode | On a schedule, sunset to sunrise, or off | On a schedule |
@@ -232,6 +255,17 @@ npx tailwindcss -i input.css -o tw.min.css --minify
 ```
 
 Then paste the contents of `tw.min.css` into the `tailwind-build` block in `index.html`.
+
+### Extending the faith holiday dates
+
+Hindu, Sikh, Jain, Bahá'í and Nowruz dates are stored in `FAITH_DATES` in `index.html` and currently run through 2045. To add more years:
+
+```sh
+npm install astronomy-engine
+node tools/generate-faith-dates.js 2026 2065
+```
+
+Replace the matching lists in `FAITH_DATES` with the output. Vesak dates come from Singapore's calendar in the date-holidays library.
 
 ## Credits
 

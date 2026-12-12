@@ -6,7 +6,7 @@ Turn your Amazon Echo Show into an ad-free clock and weather display that you de
 
 ![The clock on an Echo Show 5, showing rain and a wind advisory](docs/screenshot-day.png)
 
-**Try the demo:** [scottphelps.github.io/Echo-Clock-and-Weather](https://scottphelps.github.io/Echo-Clock-and-Weather/). It's for trying the clock out. For your Echo, [host your own copy](#use-your-own-copy).
+**Try the demo:** [scottphelps.github.io/echo-clock-and-weather](https://scottphelps.github.io/echo-clock-and-weather/). It's for trying the clock out. For your Echo, [host your own copy](#use-your-own-copy).
 
 ## How it works
 
@@ -47,7 +47,7 @@ Please host your own copy rather than pointing your Echo at the demo link. It ta
 - **It keeps working.** If the demo's address ever moves or goes away, your copy is unaffected.
 - **It keeps the demo available for everyone.** GitHub limits how much traffic a free site can serve each month. If thousands of Echos all loaded the demo, it could hit that limit for everybody.
 
-To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file. The version you're running is shown at the bottom of the settings panel. Compare it with the [latest release](https://github.com/scottphelps/Echo-Clock-and-Weather/releases) and the [changelog](CHANGELOG.md).
+To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file. The version you're running is shown at the bottom of the settings panel. Compare it with the [latest release](https://github.com/scottphelps/echo-clock-and-weather/releases) and the [changelog](CHANGELOG.md).
 
 ## Hosting the page
 
@@ -64,7 +64,7 @@ To update the page later, drag the new folder onto the drop area under **Product
 **GitHub Pages (free, for people comfortable with GitHub)**
 1. Fork this repository.
 2. In your fork, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-3. After a minute or two, your page is live at `https://<your-username>.github.io/Echo-Clock-and-Weather/`.
+3. After a minute or two, your page is live at `https://<your-username>.github.io/echo-clock-and-weather/`.
 
 **Your own web server**
 

@@ -47,7 +47,7 @@ Please host your own copy rather than pointing your Echo at the demo link. It ta
 - **It keeps working.** If the demo's address ever moves or goes away, your copy is unaffected.
 - **It keeps the demo available for everyone.** GitHub limits how much traffic a free site can serve each month. If thousands of Echos all loaded the demo, it could hit that limit for everybody.
 
-To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file. The version you're running is shown at the bottom of the settings panel. Compare it with the [latest release](https://github.com/scottphelps/Echo-Clock-and-Weather/tags) and the [changelog](CHANGELOG.md).
+To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file. The version you're running is shown at the bottom of the settings panel. Compare it with the [latest release](https://github.com/scottphelps/Echo-Clock-and-Weather/releases) and the [changelog](CHANGELOG.md).
 
 ## Hosting the page
 

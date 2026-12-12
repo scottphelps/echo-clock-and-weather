@@ -6,6 +6,8 @@ Turn your Amazon Echo Show into an ad-free clock and weather display that you de
 
 ![The clock on an Echo Show 5, showing rain and a wind advisory](docs/screenshot-day.png)
 
+**Try the demo:** [scottphelps.github.io/Echo-Clock-and-Weather](https://scottphelps.github.io/Echo-Clock-and-Weather/). It's for trying the clock out. For your Echo, [host your own copy](#use-your-own-copy).
+
 ## How it works
 
 The page runs on your Echo through **MyPage**, a free Alexa skill that opens any web page in the Echo's built-in Silk browser. (MyPage is a separate product and isn't affiliated with this project.) You host the page yourself: on your own web server, or for free on GitHub Pages or Netlify.
@@ -23,7 +25,7 @@ Your Echo still works as usual. You'll still get delivery notifications, and you
 
 ## Setup
 
-1. **Host the page.** Put `index.html` and `silent.mp3` online, in the same folder. The quickest options are under [Hosting the page](#hosting-the-page).
+1. **Host your own copy.** Put `index.html` and `silent.mp3` online, in the same folder. The quickest options are under [Hosting the page](#hosting-the-page), and [Use your own copy](#use-your-own-copy) explains why it's better than pointing your Echo at the demo.
 2. **Enable MyPage.** Turn on the MyPage skill in the Alexa app, then say "Alexa, open MyPage". The first time, it opens its setup screen. (Later, say "Alexa, open MyPage and show page list" to get back to it.)
 3. **Add your page.** In the **Page 1** URL slot, enter your page's web address. You can type it on a computer instead: go to [xdream2000.com/alexa/my_page](https://xdream2000.com/alexa/my_page/) and enter the 5-digit code shown on your Echo. The **Name** slot is optional.
 4. **Save it.**
@@ -36,6 +38,16 @@ Set up the clock on the Echo itself. Settings are saved in the browser they're e
 To change settings later, tap the **gear** button at the top right and enter your password.
 
 ![The settings panel](docs/screenshot-settings.png)
+
+## Use your own copy
+
+Please host your own copy rather than pointing your Echo at the demo link. It takes a few minutes with the options below, and it's better for you:
+
+- **Your clock stays stable.** The demo changes whenever this project is updated, and an update could change or briefly break it. Your own copy only changes when you choose to update it.
+- **It keeps working.** If the demo's address ever moves or goes away, your copy is unaffected.
+- **It keeps the demo available for everyone.** GitHub limits how much traffic a free site can serve each month. If thousands of Echos all loaded the demo, it could hit that limit for everybody.
+
+To update your copy later, download the latest `index.html` from this repository and replace yours (or sync your fork on GitHub). Your settings are kept, because they're stored on your device, not in the file.
 
 ## Hosting the page
 
@@ -162,6 +174,8 @@ Your settings and password never leave your device.
 - **The password is a light lock.** It prevents accidental changes, but anyone who knows browser developer tools could get around it.
 - **Some parts load from the internet:** Font Awesome icons, the Inter font, the holidays library, weather and location data from [Open-Meteo](https://open-meteo.com), and alerts from the [National Weather Service](https://www.weather.gov).
 - **US only** for location lookup, alerts and holidays.
+- **Free services, fair use.** Weather data comes from Open-Meteo's free plan, which is for non-commercial use and allows up to 10,000 requests per day per connection. One clock uses about 100, and each Echo counts against its own home connection, so this is far more than enough. Please don't use this page in a paid product without an [Open-Meteo commercial plan](https://open-meteo.com/en/pricing).
+- **Data credits.** Open-Meteo data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The clock credits Open-Meteo, the National Weather Service and date-holidays at the bottom of its settings panel. Please keep that credit if you modify the page.
 
 ## For developers
 

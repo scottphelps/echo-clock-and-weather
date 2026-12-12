@@ -65,7 +65,7 @@
             worldClocks:        []         // Up to 3 time zones, e.g. ["Europe/Berlin", "Asia/Tokyo"]
         };
 
-        const APP_VERSION = "1.3.0";   // Echo Clock and Weather release
+        const APP_VERSION = "1.4.0";   // Echo Clock and Weather release
 
         const SETTINGS_STORAGE_KEY = "echoShowClock.settings";
         const PASSWORD_STORAGE_KEY = "echoShowClock.password";
@@ -232,6 +232,34 @@
         .set-btn-danger.armed { background: #e11d48; color: #fff; border-color: #e11d48; }
         .set-error { color: #fda4af; font-size: 13px; min-height: 18px; }
 
+        /* ---------- Settings layout: sidebar sections for landscape screens ---------- */
+        #settings-card.wide { max-width: 1120px; }
+        #view-settings.settings-layout:not(.hidden) { display: flex; flex-direction: column; height: min(620px, calc(100dvh - 72px)); }
+        .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
+        .settings-body { flex: 1; min-height: 0; display: flex; gap: 18px; }
+        .settings-tabs { width: 168px; flex-shrink: 0; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; }
+        .settings-tab { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; color: #cbd5e1; font-size: 14px; font-weight: 600; text-align: left; transition: background 0.15s; }
+        .settings-tab i { width: 18px; text-align: center; color: #7dd3fc; }
+        .settings-tab:hover { background: rgba(255, 255, 255, 0.06); }
+        .settings-tab.active { background: rgba(14, 165, 233, 0.18); color: #fff; box-shadow: inset 3px 0 0 #0ea5e9; }
+        .settings-panes { flex: 1; min-width: 0; overflow-y: auto; padding: 2px 6px 2px 0; -webkit-overflow-scrolling: touch; }
+        .settings-pane[hidden] { display: none; }
+        .settings-pane-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7dd3fc; margin-bottom: 10px; }
+        .settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px 18px; align-items: start; }
+        .set-span-all { grid-column: 1 / -1; }
+        .set-span-2 { grid-column: span 2; }
+        .settings-foot { flex-shrink: 0; display: flex; align-items: center; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .settings-foot #settings-error { flex: 1; min-height: 0; text-align: right; }
+        .about-text { max-width: 640px; font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+        .about-text p { margin-bottom: 10px; }
+        .about-title { font-size: 16px; font-weight: 700; color: #fff; }
+        @media (max-width: 700px) {
+            .settings-body { flex-direction: column; }
+            .settings-tabs { width: auto; flex-direction: row; flex-wrap: wrap; }
+            .set-span-2 { grid-column: 1 / -1; }
+        }
+
+
         /* ---------- Weather alert banner ---------- */
         #alert-banner.hidden,
         #alert-overlay.hidden { display: none; }
@@ -348,8 +376,8 @@
         #holiday-line.hidden { display: none; }
         #holiday-line { max-width: 100%; }
         #holiday-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .faith-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin-top: 4px; }
-        .faith-option { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e2e8f0; cursor: pointer; padding: 4px 0; }
+        .faith-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 14px; margin-top: 2px; }
+        .faith-option { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e2e8f0; cursor: pointer; padding: 3px 0; }
         .faith-option input { width: 18px; height: 18px; accent-color: #0ea5e9; }
 
         /* ---------- Moon phase ---------- */
@@ -386,7 +414,7 @@
     <!-- Tailwind CSS v3, prebuilt with the Tailwind CLI from the classes this page uses.
          If you add new Tailwind classes, rebuild this block (see notes at the top of the file). -->
     <style id="tailwind-build">
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-1{margin-top:-.25rem}.-mt-2{margin-top:-.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[105px\]{height:105px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-full{min-height:100%}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-3{row-gap:.75rem}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.bg-\[\#08090d\]{--tw-bg-opacity:1;background-color:rgb(8 9 13/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[140px\]{font-size:140px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:-mt-2{margin-top:-.5rem}.sm\:ml-3{margin-left:.75rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:h-10{height:2.5rem}.sm\:h-11{height:2.75rem}.sm\:h-\[140px\]{height:140px}.sm\:w-10{width:2.5rem}.sm\:w-11{width:2.75rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-6{gap:1.5rem}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[185px\]{font-size:185px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-1{margin-top:-.25rem}.-mt-2{margin-top:-.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mr-2{margin-right:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[105px\]{height:105px}.h-full{height:100%}.min-h-0{min-height:0}.min-h-full{min-height:100%}.w-2{width:.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-3{row-gap:.75rem}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.bg-\[\#08090d\]{--tw-bg-opacity:1;background-color:rgb(8 9 13/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[140px\]{font-size:140px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:-mt-2{margin-top:-.5rem}.sm\:ml-3{margin-left:.75rem}.sm\:mt-1\.5{margin-top:.375rem}.sm\:block{display:block}.sm\:h-10{height:2.5rem}.sm\:h-11{height:2.75rem}.sm\:h-\[140px\]{height:140px}.sm\:w-10{width:2.5rem}.sm\:w-11{width:2.75rem}.sm\:gap-6{gap:1.5rem}.sm\:p-3{padding:.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.sm\:text-left{text-align:left}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[185px\]{font-size:185px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}
     </style>
 </head>
 <body class="w-full h-full flex items-center justify-center select-none relative overflow-hidden bg-[#08090d]" id="app-container">
@@ -643,265 +671,311 @@
                     </div>
                 </div>
 
-                <!-- View: settings form -->
-                <div id="view-settings" class="hidden">
-                    <div class="flex items-center justify-between mb-3">
+                <!-- View: settings form (sections in a sidebar, made for landscape screens) -->
+                <div id="view-settings" class="hidden settings-layout">
+                    <div class="settings-head">
                         <h2 class="text-xl font-bold"><i class="fa-solid fa-gear text-sky-300 mr-2"></i>Settings</h2>
                         <span class="text-[11px] text-slate-500">Saved on this device only</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3">
+                    <div class="settings-body">
+                        <nav class="settings-tabs" role="tablist" aria-label="Settings sections">
+                            <button type="button" class="settings-tab" data-tab="location" role="tab" onclick="showSettingsTab('location')"><i class="fa-solid fa-location-dot"></i><span>Location</span></button>
+                            <button type="button" class="settings-tab" data-tab="clock" role="tab" onclick="showSettingsTab('clock')"><i class="fa-solid fa-clock"></i><span>Clock</span></button>
+                            <button type="button" class="settings-tab" data-tab="display" role="tab" onclick="showSettingsTab('display')"><i class="fa-solid fa-image"></i><span>Display</span></button>
+                            <button type="button" class="settings-tab" data-tab="weather" role="tab" onclick="showSettingsTab('weather')"><i class="fa-solid fa-cloud-sun-rain"></i><span>Weather</span></button>
+                            <button type="button" class="settings-tab" data-tab="holidays" role="tab" onclick="showSettingsTab('holidays')"><i class="fa-solid fa-star"></i><span>Holidays</span></button>
+                            <button type="button" class="settings-tab" data-tab="night" role="tab" onclick="showSettingsTab('night')"><i class="fa-solid fa-moon"></i><span>Night mode</span></button>
+                            <button type="button" class="settings-tab" data-tab="password" role="tab" onclick="showSettingsTab('password')"><i class="fa-solid fa-lock"></i><span>Password</span></button>
+                            <button type="button" class="settings-tab" data-tab="about" role="tab" onclick="showSettingsTab('about')"><i class="fa-solid fa-circle-info"></i><span>About</span></button>
+                        </nav>
 
-                        <!-- Location -->
-                        <div>
-                            <label class="set-label" for="set-zip">ZIP code</label>
-                            <div class="flex gap-2">
-                                <input id="set-zip" type="text" inputmode="numeric" maxlength="5" class="set-input" placeholder="10101">
-                                <button class="set-btn set-btn-ghost whitespace-nowrap" onclick="lookupZip()">Check</button>
-                            </div>
-                            <div id="zip-lookup-result" class="set-hint">Tap Check to confirm the location.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-location-name">Header text (optional)</label>
-                            <input id="set-location-name" type="text" class="set-input" placeholder="Auto: CITY, ST (ZIP)">
-                        </div>
+                        <div class="settings-panes">
+                            <section class="settings-pane" data-pane="location" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Location and screen</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-zip">ZIP code</label>
+                                    <div class="flex gap-2">
+                                        <input id="set-zip" type="text" inputmode="numeric" maxlength="5" class="set-input" placeholder="10101">
+                                        <button class="set-btn set-btn-ghost whitespace-nowrap" onclick="lookupZip()">Check</button>
+                                    </div>
+                                    <div id="zip-lookup-result" class="set-hint">Tap Check to confirm the location.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-location-name">Header text (optional)</label>
+                                    <input id="set-location-name" type="text" class="set-input" placeholder="Auto: CITY, ST (ZIP)">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-temp-unit">Temperature</label>
+                                    <select id="set-temp-unit" class="set-input">
+                                        <option value="F">Fahrenheit (°F, mph)</option>
+                                        <option value="C">Celsius (°C, km/h)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-time-format">Clock</label>
+                                    <select id="set-time-format" class="set-input">
+                                        <option value="12">12-hour (AM/PM)</option>
+                                        <option value="24">24-hour</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-screen-preset">Screen size</label>
+                                    <select id="set-screen-preset" class="set-input" onchange="applyScreenPreset()">
+                                        <option value="960x480">Echo Show 5 (960 × 480)</option>
+                                        <option value="1280x800">Echo Show 8 / 10 (1280 × 800)</option>
+                                        <option value="1920x1080">Echo Show 15 / 21 (1920 × 1080)</option>
+                                        <option value="0x0">Fill the whole screen</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+                                <div class="set-span-2">
+                                    <label class="set-label">Width × height (px)</label>
+                                    <div class="flex gap-2 items-center">
+                                        <input id="set-width" type="number" min="0" class="set-input" oninput="syncScreenPreset()">
+                                        <span class="text-slate-500">×</span>
+                                        <input id="set-height" type="number" min="0" class="set-input" oninput="syncScreenPreset()">
+                                        <button class="set-btn set-btn-ghost whitespace-nowrap text-xs" onclick="useThisScreen()" title="Use the size of the screen you're on now">This screen</button>
+                                    </div>
+                                </div>
+                                </div>
+                            </section>
 
-                        <!-- Units -->
-                        <div>
-                            <label class="set-label" for="set-temp-unit">Temperature</label>
-                            <select id="set-temp-unit" class="set-input">
-                                <option value="F">Fahrenheit (°F, mph)</option>
-                                <option value="C">Celsius (°C, km/h)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-time-format">Clock</label>
-                            <select id="set-time-format" class="set-input">
-                                <option value="12">12-hour (AM/PM)</option>
-                                <option value="24">24-hour</option>
-                            </select>
-                        </div>
+                            <section class="settings-pane" data-pane="clock" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Clock style and world clocks</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-clock-style">Clock style</label>
+                                    <select id="set-clock-style" class="set-input" onchange="syncClockFields()">
+                                        <option value="digital">Digital</option>
+                                        <option value="analog">Analog (clock face)</option>
+                                        <option value="led">LED</option>
+                                        <option value="words">Word clock</option>
+                                    </select>
+                                </div>
+                                <div data-clock-field="analog">
+                                    <label class="set-label" for="set-analog-preset">Clock face</label>
+                                    <select id="set-analog-preset" class="set-input">
+                                        <option value="classic">Classic</option>
+                                        <option value="roman">Roman numerals</option>
+                                        <option value="minimal">Minimal</option>
+                                        <option value="dots">Dots</option>
+                                        <option value="bold">Bold</option>
+                                        <option value="vintage">Vintage</option>
+                                    </select>
+                                </div>
+                                <div data-clock-field="analog">
+                                    <label class="set-label" for="set-analog-dial">Face color</label>
+                                    <select id="set-analog-dial" class="set-input">
+                                        <option value="auto">Automatic (day and night)</option>
+                                        <option value="light">Always light</option>
+                                        <option value="dark">Always dark</option>
+                                    </select>
+                                </div>
+                                <div data-clock-field="led">
+                                    <label class="set-label" for="set-led-color">LED color</label>
+                                    <select id="set-led-color" class="set-input">
+                                        <option value="red">Red</option>
+                                        <option value="amber">Amber</option>
+                                        <option value="green">Green</option>
+                                        <option value="blue">Blue</option>
+                                        <option value="white">White</option>
+                                    </select>
+                                </div>
+                                <div data-clock-field="led">
+                                    <label class="set-label" for="set-led-ghost">Unlit segments</label>
+                                    <select id="set-led-ghost" class="set-input">
+                                        <option value="on">Show faintly</option>
+                                        <option value="off">Hide</option>
+                                    </select>
+                                </div>
+                                <div data-clock-field="led">
+                                    <label class="set-label" for="set-led-blink">Colon</label>
+                                    <select id="set-led-blink" class="set-input">
+                                        <option value="on">Blink every second</option>
+                                        <option value="off">Always on</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-world-1">World clock 1</label>
+                                    <select id="set-world-1" class="set-input world-select"></select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-world-2">World clock 2</label>
+                                    <select id="set-world-2" class="set-input world-select"></select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-world-3">World clock 3</label>
+                                    <select id="set-world-3" class="set-input world-select"></select>
+                                    <div class="set-hint">Times adjust for daylight saving automatically.</div>
+                                </div>
+                                </div>
+                            </section>
 
-                        <div>
-                            <label class="set-label" for="set-clock-style">Clock style</label>
-                            <select id="set-clock-style" class="set-input" onchange="syncClockFields()">
-                                <option value="digital">Digital</option>
-                                <option value="analog">Analog (clock face)</option>
-                                <option value="led">LED</option>
-                                <option value="words">Word clock</option>
-                            </select>
-                        </div>
-                        <div data-clock-field="analog">
-                            <label class="set-label" for="set-analog-preset">Clock face</label>
-                            <select id="set-analog-preset" class="set-input">
-                                <option value="classic">Classic: numbers and minute track</option>
-                                <option value="roman">Roman numerals</option>
-                                <option value="minimal">Minimal: hour bars</option>
-                                <option value="dots">Dots</option>
-                                <option value="bold">Bold</option>
-                                <option value="vintage">Vintage</option>
-                            </select>
-                        </div>
-                        <div data-clock-field="analog">
-                            <label class="set-label" for="set-analog-dial">Face color</label>
-                            <select id="set-analog-dial" class="set-input">
-                                <option value="auto">Automatic: light by day, dark at night</option>
-                                <option value="light">Always light</option>
-                                <option value="dark">Always dark</option>
-                            </select>
-                        </div>
-                        <div data-clock-field="led">
-                            <label class="set-label" for="set-led-color">LED color</label>
-                            <select id="set-led-color" class="set-input">
-                                <option value="red">Red</option>
-                                <option value="amber">Amber</option>
-                                <option value="green">Green</option>
-                                <option value="blue">Blue</option>
-                                <option value="white">White</option>
-                            </select>
-                        </div>
-                        <div data-clock-field="led">
-                            <label class="set-label" for="set-led-ghost">Unlit segments</label>
-                            <select id="set-led-ghost" class="set-input">
-                                <option value="on">Show faintly, like a real LED display</option>
-                                <option value="off">Hide</option>
-                            </select>
-                        </div>
-                        <div data-clock-field="led">
-                            <label class="set-label" for="set-led-blink">Colon</label>
-                            <select id="set-led-blink" class="set-input">
-                                <option value="on">Blink every second</option>
-                                <option value="off">Always on</option>
-                            </select>
-                        </div>
+                            <section class="settings-pane" data-pane="display" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Background and display</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-bg-day">Day background image URL</label>
+                                    <input id="set-bg-day" type="text" inputmode="url" class="set-input" placeholder="https://… (empty = dark)">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-bg-night">Night background image URL</label>
+                                    <input id="set-bg-night" type="text" inputmode="url" class="set-input" placeholder="Empty = use day image">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-sky">Sky-colored background</label>
+                                    <select id="set-sky" class="set-input">
+                                        <option value="on">On</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                    <div class="set-hint">Follows sunrise and sunset. Used when no background image is set.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-moon">Moon phase</label>
+                                    <select id="set-moon" class="set-input">
+                                        <option value="on">Show in header</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-burn-in">Burn-in protection</label>
+                                    <select id="set-burn-in" class="set-input">
+                                        <option value="on">On</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                    <div class="set-hint">Shifts the display a few pixels every few minutes.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-audio">Keep-alive MP3 URL</label>
+                                    <input id="set-audio" type="text" inputmode="url" class="set-input" placeholder="Empty = off">
+                                    <div class="set-hint">A silent MP3 helps stop the Echo from leaving the page.</div>
+                                </div>
+                                </div>
+                            </section>
 
-                        <!-- Screen size -->
-                        <div>
-                            <label class="set-label" for="set-screen-preset">Screen size</label>
-                            <select id="set-screen-preset" class="set-input" onchange="applyScreenPreset()">
-                                <option value="960x480">Echo Show 5 (960 × 480)</option>
-                                <option value="1280x800">Echo Show 8 / 10 (1280 × 800)</option>
-                                <option value="1920x1080">Echo Show 15 / 21 (1920 × 1080)</option>
-                                <option value="0x0">Fill the whole screen</option>
-                                <option value="custom">Custom</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label">Width × height (px)</label>
-                            <div class="flex gap-2 items-center">
-                                <input id="set-width" type="number" min="0" class="set-input" oninput="syncScreenPreset()">
-                                <span class="text-slate-500">×</span>
-                                <input id="set-height" type="number" min="0" class="set-input" oninput="syncScreenPreset()">
-                                <button class="set-btn set-btn-ghost whitespace-nowrap text-xs" onclick="useThisScreen()" title="Use the size of the screen you're on now">This screen</button>
-                            </div>
-                        </div>
+                            <section class="settings-pane" data-pane="weather" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Weather and alerts</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-refresh">Weather refresh (minutes)</label>
+                                    <input id="set-refresh" type="number" min="5" max="120" class="set-input">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-alerts">Weather alerts banner</label>
+                                    <select id="set-alerts" class="set-input">
+                                        <option value="on">On</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                    <div class="set-hint">From the National Weather Service.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-weather-fx">Animated weather</label>
+                                    <select id="set-weather-fx" class="set-input">
+                                        <option value="on">On</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                    <div class="set-hint">Rain, snow and lightning when it happens.</div>
+                                </div>
+                                </div>
+                            </section>
 
-                        <!-- Media -->
-                        <div>
-                            <label class="set-label" for="set-bg-day">Day background image URL</label>
-                            <input id="set-bg-day" type="text" inputmode="url" class="set-input" placeholder="https://… (empty = dark)">
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-bg-night">Night background image URL</label>
-                            <input id="set-bg-night" type="text" inputmode="url" class="set-input" placeholder="Empty = use day image">
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-audio">Keep-alive MP3 URL</label>
-                            <input id="set-audio" type="text" inputmode="url" class="set-input" placeholder="Empty = off">
-                            <div class="set-hint">A silent MP3 helps stop the Echo from leaving the page.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-refresh">Weather refresh (minutes)</label>
-                            <input id="set-refresh" type="number" min="5" max="120" class="set-input">
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-alerts">Weather alerts banner</label>
-                            <select id="set-alerts" class="set-input">
-                                <option value="on">On: show National Weather Service alerts</option>
-                                <option value="off">Off</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-holiday-mode">Holidays</label>
-                            <select id="set-holiday-mode" class="set-input">
-                                <option value="major">Major holidays only</option>
-                                <option value="all">Include observances (Valentine's, Halloween…)</option>
-                                <option value="off">Off</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-holiday-state">Holiday state</label>
-                            <select id="set-holiday-state" class="set-input"></select>
-                            <div class="set-hint">Adds state holidays on top of federal ones.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-holiday-next">When today isn't a holiday</label>
-                            <select id="set-holiday-next" class="set-input">
-                                <option value="on">Show countdown to the next one</option>
-                                <option value="off">Show nothing</option>
-                            </select>
-                        </div>
+                            <section class="settings-pane" data-pane="holidays" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Holidays</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-holiday-mode">Holidays</label>
+                                    <select id="set-holiday-mode" class="set-input">
+                                        <option value="major">Major holidays only</option>
+                                        <option value="all">Major and observances</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-holiday-state">Holiday state</label>
+                                    <select id="set-holiday-state" class="set-input"></select>
+                                    <div class="set-hint">Adds state holidays on top of federal ones.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-holiday-next">When today isn't a holiday</label>
+                                    <select id="set-holiday-next" class="set-input">
+                                        <option value="on">Countdown</option>
+                                        <option value="off">Show nothing</option>
+                                    </select>
+                                </div>
+                                <div class="set-span-all">
+                                    <span class="set-label">Faith and cultural holidays</span>
+                                    <div id="set-faith" class="faith-grid"></div>
+                                    <div class="set-hint">Jewish, Muslim and Bahá'í holidays begin at sundown the evening before. Muslim dates may shift a day with the moon sighting.</div>
+                                </div>
+                                </div>
+                            </section>
 
-                        <div class="sm:col-span-2">
-                            <span class="set-label">Faith and cultural holidays</span>
-                            <div id="set-faith" class="faith-grid"></div>
-                            <div class="set-hint">Added to the holiday line, on top of the holidays above. Jewish, Muslim and Bahá'í holidays begin at sundown the evening before. Muslim dates are calculated and may shift a day with the moon sighting.</div>
-                        </div>
+                            <section class="settings-pane" data-pane="night" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Night mode</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-night-mode">Night mode</label>
+                                    <select id="set-night-mode" class="set-input" onchange="syncNightFields()">
+                                        <option value="schedule">On a schedule</option>
+                                        <option value="sun">Sunset to sunrise</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                    <div class="set-hint">Dims the screen and turns the clock warm orange. Tap the screen to brighten for 30 seconds.</div>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-night-brightness">Night brightness</label>
+                                    <select id="set-night-brightness" class="set-input">
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                        <option value="verylow">Very low</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-night-start">Night starts</label>
+                                    <input id="set-night-start" type="time" class="set-input">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-night-end">Night ends</label>
+                                    <input id="set-night-end" type="time" class="set-input">
+                                </div>
+                                </div>
+                            </section>
 
-                        <div>
-                            <label class="set-label" for="set-world-1">World clock 1</label>
-                            <select id="set-world-1" class="set-input world-select"></select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-world-2">World clock 2</label>
-                            <select id="set-world-2" class="set-input world-select"></select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-world-3">World clock 3</label>
-                            <select id="set-world-3" class="set-input world-select"></select>
-                            <div class="set-hint">Times adjust for daylight saving automatically.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-sky">Sky-colored background</label>
-                            <select id="set-sky" class="set-input">
-                                <option value="on">On: follows sunrise and sunset</option>
-                                <option value="off">Off: plain dark background</option>
-                            </select>
-                            <div class="set-hint">Used when no background image is set.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-burn-in">Burn-in protection</label>
-                            <select id="set-burn-in" class="set-input">
-                                <option value="on">On: shift slightly every few minutes</option>
-                                <option value="off">Off</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-weather-fx">Animated weather</label>
-                            <select id="set-weather-fx" class="set-input">
-                                <option value="on">On: rain, snow &amp; lightning</option>
-                                <option value="off">Off</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-moon">Moon phase</label>
-                            <select id="set-moon" class="set-input">
-                                <option value="on">Show in header</option>
-                                <option value="off">Off</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-night-mode">Night mode</label>
-                            <select id="set-night-mode" class="set-input" onchange="syncNightFields()">
-                                <option value="schedule">On a schedule</option>
-                                <option value="sun">Sunset to sunrise</option>
-                                <option value="off">Off</option>
-                            </select>
-                            <div class="set-hint">Dims the screen and turns the clock warm orange. Tap the screen to brighten for 30 seconds.</div>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-night-brightness">Night brightness</label>
-                            <select id="set-night-brightness" class="set-input">
-                                <option value="medium">Medium</option>
-                                <option value="low">Low</option>
-                                <option value="verylow">Very low</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-night-start">Night starts</label>
-                            <input id="set-night-start" type="time" class="set-input">
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-night-end">Night ends</label>
-                            <input id="set-night-end" type="time" class="set-input">
-                        </div>
+                            <section class="settings-pane" data-pane="password" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">Password</h3>
+                                <div class="settings-grid">
+                                <div>
+                                    <label class="set-label" for="set-new-pw">New password (optional)</label>
+                                    <input id="set-new-pw" type="password" class="set-input" autocomplete="new-password" placeholder="Leave empty to keep">
+                                </div>
+                                <div>
+                                    <label class="set-label" for="set-new-pw2">Confirm new password</label>
+                                    <input id="set-new-pw2" type="password" class="set-input" autocomplete="new-password">
+                                </div>
+                                </div>
+                            </section>
 
-                        <!-- Password change -->
-                        <div>
-                            <label class="set-label" for="set-new-pw">New password (optional)</label>
-                            <input id="set-new-pw" type="password" class="set-input" autocomplete="new-password" placeholder="Leave empty to keep">
-                        </div>
-                        <div>
-                            <label class="set-label" for="set-new-pw2">Confirm new password</label>
-                            <input id="set-new-pw2" type="password" class="set-input" autocomplete="new-password">
+                            <section class="settings-pane" data-pane="about" role="tabpanel" hidden>
+                                <h3 class="settings-pane-title">About</h3>
+                                <div class="about-text">
+                                    <p class="about-title"><a href="https://github.com/scottphelps/echo-clock-and-weather" target="_blank" rel="noopener" class="underline">Echo Clock and Weather</a> <span id="app-version"></span></p>
+                                    <p>An ad-free clock and weather display for Amazon Echo Show, based on the original template by <a href="https://www.patreon.com/MechanicalWhispers" target="_blank" rel="noopener" class="underline">Mechanical Whispers</a>.</p>
+                                    <p>Your settings and password are saved only in this browser on this device. They're never sent anywhere.</p>
+                                    <p>Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="underline">Open-Meteo.com</a> (CC BY 4.0). Alerts from the <a href="https://www.weather.gov" target="_blank" rel="noopener" class="underline">National Weather Service</a>. Holidays from <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener" class="underline">date-holidays</a>.</p>
+                                </div>
+                            </section>
                         </div>
                     </div>
 
-                    <div id="settings-error" class="set-error mt-3"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+                    <div class="settings-foot">
                         <button id="reset-defaults-btn" class="set-btn set-btn-danger text-xs" onclick="resetToDefaults(this)">Reset to defaults</button>
+                        <div id="settings-error" class="set-error"></div>
                         <div class="flex gap-2">
                             <button class="set-btn set-btn-ghost" onclick="closeSettings()">Cancel</button>
                             <button class="set-btn set-btn-primary" onclick="saveSettings()"><i class="fa-solid fa-check mr-1"></i>Save &amp; apply</button>
                         </div>
-                    </div>
-
-                    <div class="set-hint mt-3 pt-2" style="border-top: 1px solid rgba(255,255,255,0.08);">
-                        <a href="https://github.com/scottphelps/echo-clock-and-weather" target="_blank" rel="noopener" class="underline">Echo Clock and Weather</a> <span id="app-version"></span>
-                        · Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="underline">Open-Meteo.com</a> (CC BY 4.0)
-                        · Alerts: <a href="https://www.weather.gov" target="_blank" rel="noopener" class="underline">National Weather Service</a>
-                        · Holidays: <a href="https://github.com/commenthol/date-holidays" target="_blank" rel="noopener" class="underline">date-holidays</a>
-                        · Original template by <a href="https://www.patreon.com/MechanicalWhispers" target="_blank" rel="noopener" class="underline">Mechanical Whispers</a>
                     </div>
                 </div>
 
@@ -2567,6 +2641,8 @@
                 document.getElementById(id).classList.toggle('hidden', id !== viewId);
             });
             document.getElementById('settings-overlay').classList.remove('hidden');
+            document.getElementById('settings-card').classList.toggle('wide', viewId === 'view-settings');
+            if (viewId === 'view-settings') showSettingsTab('location');
             const focusMap = { 'view-create': 'create-pw', 'view-unlock': 'unlock-pw' };
             if (focusMap[viewId]) setTimeout(() => document.getElementById(focusMap[viewId]).focus(), 50);
         }
@@ -2662,7 +2738,7 @@
             if (!stateSelect.options.length) {
                 const autoOpt = document.createElement('option');
                 autoOpt.value = 'auto';
-                autoOpt.textContent = 'Automatic (from ZIP code)';
+                autoOpt.textContent = 'Automatic (ZIP code)';
                 stateSelect.appendChild(autoOpt);
                 Object.entries(US_STATES).sort((a, b) => a[1].localeCompare(b[1])).forEach(([code, name]) => {
                     const opt = document.createElement('option');
@@ -2717,6 +2793,16 @@
             const resolved = document.getElementById('location-name').textContent;
             document.getElementById('zip-lookup-result').textContent = `Currently showing: ${resolved}`;
             syncScreenPreset();
+        }
+
+        function showSettingsTab(tab) {
+            document.querySelectorAll('.settings-tab').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.settings-pane').forEach(pane => { pane.hidden = pane.dataset.pane !== tab; });
+            document.querySelector('.settings-panes').scrollTop = 0;
         }
 
         function syncClockFields() {
@@ -2784,16 +2870,16 @@
             const newPw = document.getElementById('set-new-pw').value;
             const newPw2 = document.getElementById('set-new-pw2').value;
 
-            if (!/^\d{5}$/.test(zip)) { err.textContent = 'ZIP code must be 5 digits.'; return; }
-            if (width < 0 || height < 0) { err.textContent = "Screen size can't be negative."; return; }
-            if ((width === 0) !== (height === 0)) { err.textContent = 'Set both width and height, or both to 0 to fill the screen.'; return; }
-            if (refresh < 5 || refresh > 120) { err.textContent = 'Weather refresh must be between 5 and 120 minutes.'; return; }
+            if (!/^\d{5}$/.test(zip)) { showSettingsTab('location'); err.textContent = 'ZIP code must be 5 digits.'; return; }
+            if (width < 0 || height < 0) { showSettingsTab('location'); err.textContent = "Screen size can't be negative."; return; }
+            if ((width === 0) !== (height === 0)) { showSettingsTab('location'); err.textContent = 'Set both width and height, or both to 0 to fill the screen.'; return; }
+            if (refresh < 5 || refresh > 120) { showSettingsTab('weather'); err.textContent = 'Weather refresh must be between 5 and 120 minutes.'; return; }
             const nightStart = document.getElementById('set-night-start').value || CONFIG_NIGHT_START;
             const nightEnd = document.getElementById('set-night-end').value || CONFIG_NIGHT_END;
-            if (!/^\d{2}:\d{2}/.test(nightStart) || !/^\d{2}:\d{2}/.test(nightEnd)) { err.textContent = 'Enter night start and end times.'; return; }
+            if (!/^\d{2}:\d{2}/.test(nightStart) || !/^\d{2}:\d{2}/.test(nightEnd)) { showSettingsTab('night'); err.textContent = 'Enter night start and end times.'; return; }
             if (newPw || newPw2) {
-                if (newPw.length < 4) { err.textContent = 'New password needs at least 4 characters.'; return; }
-                if (newPw !== newPw2) { err.textContent = "New passwords don't match."; return; }
+                if (newPw.length < 4) { showSettingsTab('password'); err.textContent = 'New password needs at least 4 characters.'; return; }
+                if (newPw !== newPw2) { showSettingsTab('password'); err.textContent = "New passwords don't match."; return; }
             }
 
             const settings = {

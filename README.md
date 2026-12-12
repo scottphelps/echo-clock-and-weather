@@ -95,7 +95,7 @@ Choose how the time is shown under **Clock style** in settings. Everything else 
 | ![Analog clock with the Roman face](docs/style-analog.png) | ![Red LED clock](docs/style-led.png) | ![Word clock](docs/style-words.png) |
 
 ### Settings panel with password
-All configuration happens on screen. You no longer edit the code.
+All configuration happens on screen. You no longer edit the code. Settings are grouped into sections down the left side (Location, Clock, Display, Weather, Holidays, Night mode, Password and About), laid out to use the full width of the screen so each section fits on an Echo Show 5 without scrolling.
 
 - **First visit:** the page offers to create a password (at least 4 characters), or you can skip it. Then it opens the settings form.
 - **Later visits:** the gear button asks for the password, if you set one, before opening the form.

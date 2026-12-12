@@ -2,6 +2,13 @@
 
 The version you're running is shown at the bottom of the clock's settings panel.
 
+## v1.4.0 (December 12, 2026)
+
+**Changed**
+- Settings redesigned for landscape screens: sections down the left side (Location, Clock, Display, Weather, Holidays, Night mode, Password, About) with fields in columns, so each section fits on an Echo Show 5 without scrolling.
+- If a setting needs fixing when you save, the panel opens that setting's section.
+- Shorter option labels, with explanations moved into hints under the fields.
+
 ## v1.3.0 (December 12, 2026)
 
 **New**

@@ -104,6 +104,22 @@ All configuration happens on screen. You no longer edit the code.
 - **Forgot password:** erases the password and all saved settings. It takes two taps, so it can't happen by accident.
 - **Reset to defaults:** clears saved settings but keeps the password, also with two taps.
 
+### World clocks
+Show up to three other cities in settings, chosen from a list of 40 cities around the world. Each shows its local time, plus the day of the week when it's already tomorrow (or still yesterday) there. Daylight saving changes are handled automatically for every city.
+
+- **With the analog clock,** each city gets its own small clock face beside the date.
+- **With the digital, LED and word clocks,** the cities appear as a line of times under the date.
+
+![World clocks with the analog clock](docs/world-clocks.png)
+
+### Sky-colored background
+If you don't set a background image, the background slowly follows the real sky at your location, using that day's sunrise and sunset times: deep blue before dawn, pink and orange at sunrise, blue during the day, golden in the late afternoon, orange at sunset, then purple dusk and night. When it's overcast, raining or snowing, the colors turn grayer to match.
+
+![Sunset sky colors](docs/sky-sunset.png)
+
+### Burn-in protection
+Screens that show the same picture all day can slowly develop burn-in. Every three minutes the whole display shifts by a few pixels, too slowly and slightly to notice, so nothing stays in exactly the same place.
+
 ### Weather alerts
 A banner under the header shows active National Weather Service alerts for your location, and hides itself when there are none. The page checks every 5 minutes using the free weather.gov service.
 
@@ -164,8 +180,11 @@ The header shows the current moon phase as a small moon drawn to match, plus its
 | LED color (LED) | Red, amber, green, blue or white | Red |
 | Unlit segments (LED) | Show faintly or hide | Show faintly |
 | Colon (LED) | Blink every second or always on | Blink |
+| World clocks 1–3 | Off, or one of 40 cities | Off |
+| Sky-colored background | On (follows sunrise and sunset) or off (plain dark) | On |
+| Burn-in protection | On or off | On |
 | Screen size | Echo Show 5, Echo Show 8/10, Echo Show 15/21, fill the screen, custom | Echo Show 5 (960 × 480) |
-| Day background image | Image link, or empty for a dark background | Empty |
+| Day background image | Image link, or empty for the sky-colored background | Empty |
 | Night background image | Image link, or empty to reuse the day image | Empty |
 | Keep-alive MP3 | Audio link, or empty for off | silent.mp3 |
 | Weather refresh | 5 to 120 minutes | 15 minutes |

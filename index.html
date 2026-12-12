@@ -58,10 +58,13 @@
             analogDial:         "auto",    // "auto" (light by day, dark at night), "light" or "dark"
             ledColor:           "red",     // "red", "amber", "green", "blue" or "white"
             ledGhost:           true,      // Faint unlit segments behind the LED digits
-            ledBlink:           true       // LED colon blinks once a second
+            ledBlink:           true,      // LED colon blinks once a second
+            skyBackground:      true,      // Sky-colored background that follows the sun (when no image is set)
+            burnInProtection:   true,      // Shift the display a few pixels every few minutes
+            worldClocks:        []         // Up to 3 time zones, e.g. ["Europe/Berlin", "Asia/Tokyo"]
         };
 
-        const APP_VERSION = "1.1.0";   // Echo Clock and Weather release
+        const APP_VERSION = "1.2.0";   // Echo Clock and Weather release
 
         const SETTINGS_STORAGE_KEY = "echoShowClock.settings";
         const PASSWORD_STORAGE_KEY = "echoShowClock.password";
@@ -106,6 +109,9 @@
         const CONFIG_LED_COLOR            = ["red", "amber", "green", "blue", "white"].includes(ACTIVE_SETTINGS.ledColor) ? ACTIVE_SETTINGS.ledColor : "red";
         const CONFIG_LED_GHOST            = ACTIVE_SETTINGS.ledGhost !== false;
         const CONFIG_LED_BLINK            = ACTIVE_SETTINGS.ledBlink !== false;
+        const CONFIG_SKY_BACKGROUND       = ACTIVE_SETTINGS.skyBackground !== false;
+        const CONFIG_BURN_IN              = ACTIVE_SETTINGS.burnInProtection !== false;
+        const CONFIG_WORLD_CLOCKS         = (Array.isArray(ACTIVE_SETTINGS.worldClocks) ? ACTIVE_SETTINGS.worldClocks : []).filter(Boolean).slice(0, 3);
 
         // =========================================================================
     </script>
@@ -308,6 +314,17 @@
         body.night-mode #stage-container .wc-dots i { background: rgba(255, 122, 69, 0.12); box-shadow: none; }
         body.night-mode #stage-container .wc-dots i.wc-on { background: #ff7a45; }
 
+        /* ---------- World clocks ---------- */
+        #world-clocks.hidden { display: none; }
+        #world-clocks { display: flex; gap: 22px; margin-top: 8px; color: #cbd5e1; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+        .wcl-item { display: flex; align-items: baseline; gap: 6px; font-size: 16px; white-space: nowrap; }
+        .wcl-city { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e2e8f0; }
+        .wcl-time { font-weight: 700; color: #ffffff; }
+        .wcl-day { font-size: 12px; font-weight: 600; color: #e2e8f0; }
+        #world-clocks.wcl-dials { gap: 18px; margin-top: 14px; }
+        #world-clocks.wcl-dials .wcl-item { flex-direction: column; align-items: center; gap: 3px; }
+        .wcl-dial { width: 64px; height: 64px; display: block; }
+
         /* ---------- Stale weather note and host warning ---------- */
         #weather-stale.hidden,
         #host-warning.hidden { display: none; }
@@ -342,7 +359,7 @@
             pointer-events: none;
             transition: opacity 2s ease;
         }
-        #stage-container { transition: opacity 2s ease; }
+        #stage-container { transition: opacity 2s ease, transform 4s ease; }
         body.night-mode #night-dim { opacity: var(--night-dim, 0.8); }
         body.night-mode #stage-container { opacity: var(--night-stage, 0.45); }
         body.night-mode #stage-container * {
@@ -466,6 +483,9 @@
 
                 <!-- Holiday: today's holiday, or a countdown to the next one -->
                 <div id="holiday-line" class="hidden mt-1 sm:mt-1.5 flex items-center gap-2 text-glow"></div>
+
+                <!-- World clocks: digital line, or small dials for the analog style -->
+                <div id="world-clocks" class="hidden"></div>
             </div>
         </main>
 
@@ -776,6 +796,34 @@
                         </div>
 
                         <div>
+                            <label class="set-label" for="set-world-1">World clock 1</label>
+                            <select id="set-world-1" class="set-input world-select"></select>
+                        </div>
+                        <div>
+                            <label class="set-label" for="set-world-2">World clock 2</label>
+                            <select id="set-world-2" class="set-input world-select"></select>
+                        </div>
+                        <div>
+                            <label class="set-label" for="set-world-3">World clock 3</label>
+                            <select id="set-world-3" class="set-input world-select"></select>
+                            <div class="set-hint">Times adjust for daylight saving automatically.</div>
+                        </div>
+                        <div>
+                            <label class="set-label" for="set-sky">Sky-colored background</label>
+                            <select id="set-sky" class="set-input">
+                                <option value="on">On: follows sunrise and sunset</option>
+                                <option value="off">Off: plain dark background</option>
+                            </select>
+                            <div class="set-hint">Used when no background image is set.</div>
+                        </div>
+                        <div>
+                            <label class="set-label" for="set-burn-in">Burn-in protection</label>
+                            <select id="set-burn-in" class="set-input">
+                                <option value="on">On: shift slightly every few minutes</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                        <div>
                             <label class="set-label" for="set-weather-fx">Animated weather</label>
                             <select id="set-weather-fx" class="set-input">
                                 <option value="on">On: rain, snow &amp; lightning</option>
@@ -942,6 +990,7 @@
                 bgOverlay.style.backgroundImage = `url('${targetBgUrl.trim()}')`;
             } else {
                 bgOverlay.style.backgroundImage = "none";
+                if (CONFIG_SKY_BACKGROUND) updateSkyBackground();
             }
 
             const isCelsius = CONFIG_TEMP_UNIT.toUpperCase() === "C";
@@ -996,6 +1045,8 @@
             document.getElementById('clock-date').textContent = now.toLocaleDateString('en-US', dateOptions);
 
             if (typeof renderClockStyle === 'function') renderClockStyle();
+            if (typeof renderWorldClocks === 'function' && now.getSeconds() % 15 === 0) renderWorldClocks();
+            if (typeof updateSkyBackground === 'function' && now.getSeconds() === 30) updateSkyBackground();
             if (typeof updateHolidayLine === 'function') updateHolidayLine();
             if (typeof updateNightMode === 'function') updateNightMode();
             if (now.getSeconds() === 0) updateStaleNote();
@@ -1072,8 +1123,10 @@
 
                 lastWeatherSuccess = Date.now();
                 updateStaleNote();
+                lastWeatherCode = current.weather_code;
                 lastDaily = daily;
                 lastIsDay = current.is_day;
+                updateSkyBackground();
                 updateNightMode();
                 setWeatherEffect(current.weather_code, current.wind_speed_10m);
 
@@ -2159,6 +2212,186 @@
         }
 
         // =====================================================================
+        //  SKY-COLORED BACKGROUND (follows sunrise and sunset)
+        // =====================================================================
+
+        // Gradient keyframes, in minutes relative to sunrise (sr) or sunset (ss)
+        const SKY_NIGHT = ['#070b1d', '#141b38'];
+        const SKY_KEYS = [
+            { ref: 'sr', at: -70, top: '#070b1d', bottom: '#141b38' },   // night
+            { ref: 'sr', at: -25, top: '#191c45', bottom: '#5b3a6b' },   // first light
+            { ref: 'sr', at: 0,   top: '#2b3772', bottom: '#c9735f' },   // sunrise
+            { ref: 'sr', at: 50,  top: '#24508c', bottom: '#7aa6cf' },   // morning
+            { ref: 'sr', at: 120, top: '#1b4682', bottom: '#4f88c0' },   // day
+            { ref: 'ss', at: -90, top: '#1b4682', bottom: '#4f88c0' },   // day
+            { ref: 'ss', at: -35, top: '#2a4a7e', bottom: '#c99357' },   // golden hour
+            { ref: 'ss', at: 0,   top: '#322a63', bottom: '#cf6a44' },   // sunset
+            { ref: 'ss', at: 30,  top: '#1b1a45', bottom: '#6b3558' },   // dusk
+            { ref: 'ss', at: 75,  top: '#070b1d', bottom: '#141b38' }    // night
+        ];
+
+        function mixHex(a, b, t) {
+            const pa = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16));
+            const pb = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16));
+            return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
+        }
+
+        function skyColorsAt(nowMin, srMin, ssMin) {
+            const keys = SKY_KEYS.map(k => ({ ...k, t: (k.ref === 'sr' ? srMin : ssMin) + k.at }));
+            if (nowMin <= keys[0].t || nowMin >= keys[keys.length - 1].t) return SKY_NIGHT;
+            for (let i = 0; i < keys.length - 1; i++) {
+                const a = keys[i], b = keys[i + 1];
+                if (nowMin >= a.t && nowMin <= b.t) {
+                    const f = b.t === a.t ? 0 : (nowMin - a.t) / (b.t - a.t);
+                    return [mixHex(a.top, b.top, f), mixHex(a.bottom, b.bottom, f)];
+                }
+            }
+            return SKY_NIGHT;
+        }
+
+        let lastWeatherCode = null;
+
+        function skyGrayness(code) {
+            if (code === null || code === undefined || code <= 1) return 0;
+            if (code === 2) return 0.15;                      // partly cloudy
+            if (code === 3 || code === 45 || code === 48) return 0.55;   // overcast, fog
+            if (code >= 95) return 0.7;                       // thunderstorms
+            return 0.5;                                       // drizzle, rain, snow
+        }
+
+        function updateSkyBackground() {
+            if (!CONFIG_SKY_BACKGROUND) return;
+            const hasImage = CONFIG_BG_IMAGE_URL_DAY.trim() || CONFIG_BG_IMAGE_URL_NIGHT.trim();
+            if (hasImage) return;
+            const now = localNowParts();
+            let srMin = 7 * 60, ssMin = 17 * 60;   // fallback until the forecast arrives
+            if (lastDaily && lastDaily.time && lastDaily.sunrise && lastDaily.sunset) {
+                const i = lastDaily.time.indexOf(now.date);
+                if (i !== -1) {
+                    srMin = minutesOf(lastDaily.sunrise[i].slice(11, 16));
+                    ssMin = minutesOf(lastDaily.sunset[i].slice(11, 16));
+                }
+            }
+            let [top, bottom] = skyColorsAt(minutesOf(now.time), srMin, ssMin);
+            // Overcast, rain, snow and storms turn the sky grayer
+            const gray = skyGrayness(lastWeatherCode);
+            if (gray) { top = mixHex(top, '#2b313d', gray); bottom = mixHex(bottom, '#566070', gray); }
+            document.getElementById('bg-overlay').style.backgroundImage =
+                `radial-gradient(ellipse at 50% 115%, ${bottom}cc 0%, transparent 60%), linear-gradient(to bottom, ${top} 0%, ${bottom} 100%)`;
+        }
+
+        // =====================================================================
+        //  BURN-IN PROTECTION (tiny, slow shifts of the whole display)
+        // =====================================================================
+
+        const BURN_IN_OFFSETS = [[0, 0], [3, 2], [-2, 3], [-3, -2], [2, -3], [4, 0], [0, 4], [-4, 0], [0, -4]];
+        let burnInStep = 0;
+
+        function initBurnInProtection() {
+            if (!CONFIG_BURN_IN) return;
+            setInterval(() => {
+                burnInStep = (burnInStep + 1) % BURN_IN_OFFSETS.length;
+                const [x, y] = BURN_IN_OFFSETS[burnInStep];
+                document.getElementById('stage-container').style.transform = `translate(${x}px, ${y}px)`;
+            }, 3 * 60 * 1000);
+        }
+
+        // =====================================================================
+        //  WORLD CLOCKS
+        // =====================================================================
+
+        const WORLD_CITIES = [
+            ['Honolulu', 'Pacific/Honolulu'], ['Anchorage', 'America/Anchorage'], ['Los Angeles', 'America/Los_Angeles'],
+            ['Phoenix', 'America/Phoenix'], ['Denver', 'America/Denver'], ['Chicago', 'America/Chicago'],
+            ['Mexico City', 'America/Mexico_City'], ['New York', 'America/New_York'], ['Toronto', 'America/Toronto'],
+            ['São Paulo', 'America/Sao_Paulo'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'],
+            ['London', 'Europe/London'], ['Dublin', 'Europe/Dublin'], ['Lisbon', 'Europe/Lisbon'],
+            ['Paris', 'Europe/Paris'], ['Berlin', 'Europe/Berlin'], ['Amsterdam', 'Europe/Amsterdam'],
+            ['Madrid', 'Europe/Madrid'], ['Rome', 'Europe/Rome'], ['Stockholm', 'Europe/Stockholm'],
+            ['Athens', 'Europe/Athens'], ['Istanbul', 'Europe/Istanbul'], ['Moscow', 'Europe/Moscow'],
+            ['Cairo', 'Africa/Cairo'], ['Lagos', 'Africa/Lagos'], ['Johannesburg', 'Africa/Johannesburg'],
+            ['Nairobi', 'Africa/Nairobi'], ['Dubai', 'Asia/Dubai'], ['Mumbai', 'Asia/Kolkata'],
+            ['Bangkok', 'Asia/Bangkok'], ['Singapore', 'Asia/Singapore'], ['Hong Kong', 'Asia/Hong_Kong'],
+            ['Shanghai', 'Asia/Shanghai'], ['Manila', 'Asia/Manila'], ['Seoul', 'Asia/Seoul'],
+            ['Tokyo', 'Asia/Tokyo'], ['Perth', 'Australia/Perth'], ['Sydney', 'Australia/Sydney'],
+            ['Melbourne', 'Australia/Melbourne'], ['Auckland', 'Pacific/Auckland']
+        ];
+        const worldCityName = tz => (WORLD_CITIES.find(c => c[1] === tz) || [tz.split('/').pop().replace(/_/g, ' ')])[0];
+
+        function zoneParts(tz, date = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'
+            }).formatToParts(date);
+            const get = type => parts.find(p => p.type === type).value;
+            const h = Number(get('hour'));
+            return { date: `${get('year')}-${get('month')}-${get('day')}`, h: h === 24 ? 0 : h, m: Number(get('minute')), weekday: get('weekday') };
+        }
+
+        // "UTC+1", worked out for today so it reflects daylight saving
+        function worldOffsetLabel(tz) {
+            const name = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
+                .formatToParts(new Date()).find(p => p.type === 'timeZoneName');
+            return name ? name.value.replace('GMT', 'UTC').replace(/^UTC$/, 'UTC+0') : tz;
+        }
+
+        function formatHM(h, m) {
+            if (CONFIG_TIME_FORMAT === 24) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+            return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+        }
+
+        function miniDialSvg(i) {
+            let ticks = '';
+            for (let k = 0; k < 12; k++) {
+                const [x1, y1] = polar(k % 3 === 0 ? 70 : 76, k * 30), [x2, y2] = polar(88, k * 30);
+                ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${k % 3 === 0 ? 9 : 6}" stroke-linecap="round"/>`;
+            }
+            return `<svg class="wcl-dial" viewBox="-100 -100 200 200" aria-hidden="true">
+                <circle class="dial-fill" r="96"/><circle r="93" fill="none" stroke="currentColor" stroke-width="6"/>${ticks}
+                <g id="wcl-h-${i}"><line x1="0" y1="10" x2="0" y2="-46" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
+                <g id="wcl-m-${i}"><line x1="0" y1="12" x2="0" y2="-72" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>
+                <circle r="9" fill="currentColor"/></svg>`;
+        }
+
+        function initWorldClocks() {
+            const el = document.getElementById('world-clocks');
+            if (!CONFIG_WORLD_CLOCKS.length) return;
+            const dials = CONFIG_CLOCK_STYLE === 'analog';
+            el.classList.toggle('wcl-dials', dials);
+            el.innerHTML = CONFIG_WORLD_CLOCKS.map((tz, i) => `
+                <div class="wcl-item">
+                    ${dials ? miniDialSvg(i) : ''}
+                    <span class="wcl-city">${worldCityName(tz)}</span>
+                    <span class="wcl-time" id="wcl-t-${i}"></span>
+                    <span class="wcl-day" id="wcl-d-${i}"></span>
+                </div>`).join('');
+            el.classList.remove('hidden');
+            renderWorldClocks();
+        }
+
+        function renderWorldClocks() {
+            if (!CONFIG_WORLD_CLOCKS.length) return;
+            const here = zoneParts(resolvedTimeZone).date;
+            const dialLight = CONFIG_CLOCK_STYLE === 'analog' && analogDialIsLight();
+            CONFIG_WORLD_CLOCKS.forEach((tz, i) => {
+                let t;
+                try { t = zoneParts(tz); } catch (e) { return; }
+                const timeEl = document.getElementById(`wcl-t-${i}`);
+                if (!timeEl) return;
+                timeEl.textContent = formatHM(t.h, t.m);
+                document.getElementById(`wcl-d-${i}`).textContent = t.date === here ? '' : t.weekday;
+                const hourHand = document.getElementById(`wcl-h-${i}`);
+                if (hourHand) {
+                    hourHand.setAttribute('transform', `rotate(${(t.h % 12) * 30 + t.m * 0.5})`);
+                    document.getElementById(`wcl-m-${i}`).setAttribute('transform', `rotate(${t.m * 6})`);
+                    const svg = hourHand.ownerSVGElement;
+                    svg.classList.toggle('dial-light', dialLight);
+                    svg.classList.toggle('dial-dark', !dialLight);
+                }
+            });
+        }
+
+        // =====================================================================
         //  SETTINGS PANEL
         // =====================================================================
 
@@ -2325,6 +2558,15 @@
             document.getElementById('set-led-blink').value = CONFIG_LED_BLINK ? 'on' : 'off';
             syncClockFields();
             document.getElementById('set-weather-fx').value = CONFIG_WEATHER_FX ? 'on' : 'off';
+            document.getElementById('set-sky').value = CONFIG_SKY_BACKGROUND ? 'on' : 'off';
+            document.getElementById('set-burn-in').value = CONFIG_BURN_IN ? 'on' : 'off';
+            document.querySelectorAll('.world-select').forEach((sel, i) => {
+                if (!sel.options.length) {
+                    sel.add(new Option('Off', ''));
+                    WORLD_CITIES.forEach(([city, tz]) => sel.add(new Option(`${city} (${worldOffsetLabel(tz)})`, tz)));
+                }
+                sel.value = CONFIG_WORLD_CLOCKS[i] || '';
+            });
             document.getElementById('set-moon').value = CONFIG_MOON_ENABLED ? 'on' : 'off';
             document.getElementById('set-night-mode').value = CONFIG_NIGHT_MODE;
             document.getElementById('set-night-brightness').value = CONFIG_NIGHT_BRIGHTNESS;
@@ -2436,6 +2678,9 @@
                 holidayState: document.getElementById('set-holiday-state').value,
                 holidayShowNext: document.getElementById('set-holiday-next').value === 'on',
                 weatherFx: document.getElementById('set-weather-fx').value === 'on',
+                skyBackground: document.getElementById('set-sky').value === 'on',
+                burnInProtection: document.getElementById('set-burn-in').value === 'on',
+                worldClocks: [...document.querySelectorAll('.world-select')].map(sel => sel.value).filter(Boolean),
                 clockStyle: document.getElementById('set-clock-style').value,
                 analogPreset: document.getElementById('set-analog-preset').value,
                 analogDial: document.getElementById('set-analog-dial').value,
@@ -2470,6 +2715,8 @@
         window.onload = async function() {
             applyTemplateConfig();
             initClockStyle();
+            initWorldClocks();
+            initBurnInProtection();
             updateClock();
             setInterval(updateClock, 1000);
 

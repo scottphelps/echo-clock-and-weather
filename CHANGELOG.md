@@ -2,6 +2,13 @@
 
 The version you're running is shown at the bottom of the clock's settings panel.
 
+## v1.2.0 (December 11, 2026)
+
+**New**
+- World clocks: up to three cities from a list of 40, with automatic daylight saving and a weekday label when the date differs. They show as small clock faces with the analog clock, and as a line of times with the other styles.
+- Sky-colored background that follows the day's sunrise and sunset, from pre-dawn through sunrise, day, golden hour, sunset and dusk. It turns grayer when it's overcast, raining or snowing. Used when no background image is set.
+- Burn-in protection: the display shifts a few pixels every three minutes.
+
 ## v1.1.0 (December 11, 2026)
 
 **New**
